@@ -46,3 +46,35 @@ def search_books(topic):
     )
 
     return jsonify(results), 200
+
+# ---------------------------------------------------------------------------
+# Book Info API
+# ---------------------------------------------------------------------------
+
+@catalog_bp.get("/info/<int:item_id>")
+def get_book_info(item_id):
+    """Return detailed catalog information for a specific book.
+    """
+    repository = current_app.extensions["catalog_repository"]
+
+    logger.info("Book info request received for item ID: %d", item_id)
+
+    book = repository.get_book_by_id(item_id)
+
+    if book is None:
+        logger.warning("Book info request failed: item ID %d not found", item_id)
+
+        return jsonify(
+            {
+                "error": "book_not_found",
+                "message": f"Book with item ID {item_id} was not found.",
+            }
+        ), 404
+
+    logger.info(
+        "Book info request completed for item ID %d: %s",
+        item_id,
+        book.title,
+    )
+
+    return jsonify(book.to_info()), 200

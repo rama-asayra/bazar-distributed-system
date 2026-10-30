@@ -49,3 +49,98 @@ Example:
   }
 ]
 ```
+
+---
+
+## Get Book Information
+
+### Endpoint
+
+`GET /info/<item_id>`
+
+### Purpose
+
+Retrieve detailed catalog information for a specific book using its unique
+item ID.
+
+A successful request returns the book title, current available quantity,
+and price.
+
+### Path Parameter
+
+- `item_id` — The integer identifier of the requested catalog item.
+
+### Example Request
+
+`GET /info/2`
+
+### Successful Response
+
+**Status:** `200 OK`
+
+```json
+{
+  "title": "RPCs for Noobs",
+  "quantity": 5,
+  "price": 50.0
+}
+```
+
+### Book Not Found
+
+If the requested item ID does not exist in the catalog, the service returns
+`404 Not Found`.
+
+Example request:
+
+`GET /info/999`
+
+Response:
+
+```json
+{
+  "error": "book_not_found",
+  "message": "Book with item ID 999 was not found."
+}
+```
+
+### Status Codes
+
+| Status Code     | Meaning                                                                |
+| --------------- | ---------------------------------------------------------------------- |
+| `200 OK`        | The requested book was found and its catalog information was returned. |
+| `404 Not Found` | No catalog book exists with the requested item ID.                     |
+
+### Response Fields
+
+| Field      | Type    | Description                         |
+| ---------- | ------- | ----------------------------------- |
+| `title`    | String  | Title of the requested book.        |
+| `quantity` | Integer | Current number of available copies. |
+| `price`    | Number  | Current price of the book.          |
+
+### Error Response Fields
+
+| Field     | Type   | Description                              |
+| --------- | ------ | ---------------------------------------- |
+| `error`   | String | Machine-readable error identifier.       |
+| `message` | String | Human-readable description of the error. |
+
+### Logging
+
+The Catalog service records each book information request and whether the
+requested item was found.
+
+Successful request example:
+
+```text
+[CATALOG] Book info request received for item ID: 2
+[CATALOG] Book info request completed for item ID 2: RPCs for Noobs
+```
+
+Missing book example:
+
+```text
+[CATALOG] Book info request received for item ID: 999
+[CATALOG] Book info request failed: item ID 999 not found
+```
