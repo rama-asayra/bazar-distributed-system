@@ -12,6 +12,11 @@ venv/
 # Testing
 .pytest_cache/
 
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
 # IDE
 .vscode/
 .idea/
