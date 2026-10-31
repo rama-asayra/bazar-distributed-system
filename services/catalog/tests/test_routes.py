@@ -274,3 +274,118 @@ def test_increase_stock_rejects_non_integer_amount(client):
         "error": "invalid_amount",
         "message": "Amount must be a positive integer.",
     }
+
+# ---------------------------------------------------------------------------
+# Stock Decrease API tests
+# ---------------------------------------------------------------------------
+
+def test_decrease_stock_changes_book_quantity(client):
+    """Verify that a valid stock decrease changes the stored quantity."""
+    response = client.put(
+        "/update/stock/decrease/2",
+        json={"amount": 2},
+    )
+
+    assert response.status_code == 200
+    assert response.get_json() == {
+        "title": "RPCs for Noobs",
+        "quantity": 3,
+        "price": 50.0,
+    }
+
+    # Verify that the new quantity was persisted and is visible through
+    # the Info API after the stock update.
+    info_response = client.get("/info/2")
+
+    assert info_response.status_code == 200
+    assert info_response.get_json()["quantity"] == 3
+
+
+def test_decrease_stock_returns_not_found_for_missing_book(client):
+    """Verify that decreasing stock for a nonexistent book returns HTTP 404."""
+    response = client.put(
+        "/update/stock/decrease/999",
+        json={"amount": 1},
+    )
+
+    assert response.status_code == 404
+    assert response.get_json() == {
+        "error": "book_not_found",
+        "message": "Book with item ID 999 was not found.",
+    }
+
+
+def test_decrease_stock_rejects_missing_amount(client):
+    """Verify that a request without an amount value returns HTTP 400."""
+    response = client.put(
+        "/update/stock/decrease/2",
+        json={},
+    )
+
+    assert response.status_code == 400
+    assert response.get_json() == {
+        "error": "invalid_request",
+        "message": "Request body must contain an amount.",
+    }
+
+
+def test_decrease_stock_rejects_zero_amount(client):
+    """Verify that a zero stock decrease amount is rejected."""
+    response = client.put(
+        "/update/stock/decrease/2",
+        json={"amount": 0},
+    )
+
+    assert response.status_code == 400
+    assert response.get_json() == {
+        "error": "invalid_amount",
+        "message": "Amount must be a positive integer.",
+    }
+
+
+def test_decrease_stock_rejects_negative_amount(client):
+    """Verify that a negative stock decrease amount is rejected."""
+    response = client.put(
+        "/update/stock/decrease/2",
+        json={"amount": -1},
+    )
+
+    assert response.status_code == 400
+    assert response.get_json() == {
+        "error": "invalid_amount",
+        "message": "Amount must be a positive integer.",
+    }
+
+
+def test_decrease_stock_rejects_non_integer_amount(client):
+    """Verify that a non-integer stock decrease amount is rejected."""
+    response = client.put(
+        "/update/stock/decrease/2",
+        json={"amount": 1.5},
+    )
+
+    assert response.status_code == 400
+    assert response.get_json() == {
+        "error": "invalid_amount",
+        "message": "Amount must be a positive integer.",
+    }
+
+
+def test_decrease_stock_rejects_insufficient_stock_without_changing_quantity(client):
+    """Verify that insufficient stock returns HTTP 409 without modifying stock."""
+    response = client.put(
+        "/update/stock/decrease/2",
+        json={"amount": 6},
+    )
+
+    assert response.status_code == 409
+    assert response.get_json() == {
+        "error": "insufficient_stock",
+        "message": "Insufficient stock for item ID 2.",
+    }
+
+    # Verify that the failed decrease did not modify the stored quantity.
+    info_response = client.get("/info/2")
+
+    assert info_response.status_code == 200
+    assert info_response.get_json()["quantity"] == 5

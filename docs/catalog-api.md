@@ -381,3 +381,146 @@ Example:
 
 Invalid and missing-item update attempts are also recorded as warning
 messages.
+
+---
+
+## Decrease Book Stock
+
+### Endpoint
+
+`PUT /update/stock/decrease/<item_id>`
+
+### Purpose
+
+Decrease the available stock quantity of a specific book in the Catalog
+service.
+
+The number of copies to remove is provided as JSON in the request body.
+The Catalog service performs the stock availability check and quantity
+decrease atomically to prevent the stored quantity from becoming negative.
+
+### Path Parameter
+
+- `item_id` — The integer identifier of the book whose stock will be decreased.
+
+### Request Body
+
+The request body must contain a positive integer `amount` value.
+
+Example:
+
+```json
+{
+  "amount": 1
+}
+```
+
+### Example Request
+
+`PUT /update/stock/decrease/2`
+
+Request body:
+
+```json
+{
+  "amount": 1
+}
+```
+
+### Successful Response
+
+**Status:** `200 OK`
+
+For example, if the current quantity is `5`, decreasing the stock by `1`
+returns:
+
+```json
+{
+  "title": "RPCs for Noobs",
+  "quantity": 4,
+  "price": 50.0
+}
+```
+
+The returned object represents the current catalog information after the
+stock decrease has been persisted.
+
+### Book Not Found
+
+If the requested item ID does not exist, the service returns
+`404 Not Found`.
+
+```json
+{
+  "error": "book_not_found",
+  "message": "Book with item ID 999 was not found."
+}
+```
+
+### Missing Amount
+
+If the request body does not contain an `amount` field, the service returns
+`400 Bad Request`.
+
+```json
+{
+  "error": "invalid_request",
+  "message": "Request body must contain an amount."
+}
+```
+
+### Invalid Amount
+
+The amount must be a positive integer. Zero, negative, decimal, and
+non-integer values are rejected with `400 Bad Request`.
+
+```json
+{
+  "error": "invalid_amount",
+  "message": "Amount must be a positive integer."
+}
+```
+
+### Insufficient Stock
+
+If the requested decrease exceeds the currently available quantity, the
+service returns `409 Conflict`.
+
+```json
+{
+  "error": "insufficient_stock",
+  "message": "Insufficient stock for item ID 2."
+}
+```
+
+The failed operation does not modify the stored quantity.
+
+### Status Codes
+
+| Status Code       | Meaning                                            |
+| ----------------- | -------------------------------------------------- |
+| `200 OK`          | The book stock was successfully decreased.         |
+| `400 Bad Request` | The amount is missing or invalid.                  |
+| `404 Not Found`   | No catalog book exists with the requested item ID. |
+| `409 Conflict`    | The requested amount exceeds the available stock.  |
+
+### Concurrency and Stock Safety
+
+The Catalog repository performs the stock availability check and quantity
+decrease in a single atomic SQL update. This prevents concurrent requests
+from reducing the quantity below zero or overselling the available stock.
+
+### Logging
+
+The Catalog service records stock decrease requests, successful quantity
+changes, and rejected operations.
+
+Example successful update:
+
+```text
+[CATALOG] Stock decrease request received for item ID: 2
+[CATALOG] Stock decreased for item ID 2: 5 -> 4
+```
+
+Insufficient-stock attempts are recorded as warning messages and do not
+modify the stored quantity.

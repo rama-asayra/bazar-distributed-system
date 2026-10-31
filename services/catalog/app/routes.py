@@ -8,6 +8,7 @@ returns JSON responses, and records meaningful service activity in the logs.
 import logging
 
 from flask import Blueprint, current_app, jsonify, request
+from .repository import InsufficientStock
 
 # ---------------------------------------------------------------------------
 # Catalog Blueprint
@@ -242,6 +243,110 @@ def increase_book_stock(item_id):
 
     logger.info(
         "Stock increased for item ID %d: %d -> %d",
+        item_id,
+        current_book.quantity,
+        updated_book.quantity,
+    )
+
+    return jsonify(updated_book.to_info()), 200
+
+# ---------------------------------------------------------------------------
+# Stock Decrease API
+# ---------------------------------------------------------------------------
+
+@catalog_bp.put("/update/stock/decrease/<int:item_id>")
+def decrease_book_stock(item_id):
+    """Decrease the available stock of a specific catalog book.
+
+    The request body must contain a positive integer ``amount`` value.
+    A successful request atomically decreases the book quantity in persistent
+    storage and returns the book's current title, updated quantity, and price.
+
+    If the requested book does not exist, the endpoint returns HTTP 404.
+    Invalid or missing amount values return HTTP 400. If the requested amount
+    exceeds the available stock, the endpoint returns HTTP 409.
+    """
+    repository = current_app.extensions["catalog_repository"]
+
+    logger.info("Stock decrease request received for item ID: %d", item_id)
+
+    # Read the JSON request body. Using silent=True allows this route to
+    # return a consistent JSON error when the body is missing or malformed.
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict) or "amount" not in data:
+        logger.warning(
+            "Stock decrease rejected for item ID %d: missing amount",
+            item_id,
+        )
+
+        return jsonify(
+            {
+                "error": "invalid_request",
+                "message": "Request body must contain an amount.",
+            }
+        ), 400
+
+    amount = data["amount"]
+
+    # Stock represents a number of book copies, so the decrease amount must
+    # be a positive integer. bool is rejected explicitly because Python
+    # considers bool a subclass of int.
+    if (
+        not isinstance(amount, int)
+        or isinstance(amount, bool)
+        or amount <= 0
+    ):
+        logger.warning(
+            "Stock decrease rejected for item ID %d: invalid amount",
+            item_id,
+        )
+
+        return jsonify(
+            {
+                "error": "invalid_amount",
+                "message": "Amount must be a positive integer.",
+            }
+        ), 400
+
+    current_book = repository.get_book_by_id(item_id)
+
+    if current_book is None:
+        logger.warning(
+            "Stock decrease failed: item ID %d not found",
+            item_id,
+        )
+
+        return jsonify(
+            {
+                "error": "book_not_found",
+                "message": f"Book with item ID {item_id} was not found.",
+            }
+        ), 404
+
+    try:
+        # The repository performs the availability check and decrement in
+        # one atomic SQL UPDATE so concurrent requests cannot oversell stock.
+        updated_book = repository.decrease_stock(item_id, amount)
+
+    except InsufficientStock:
+        logger.warning(
+            "Stock decrease failed for item ID %d: insufficient stock "
+            "(available: %d, requested: %d)",
+            item_id,
+            current_book.quantity,
+            amount,
+        )
+
+        return jsonify(
+            {
+                "error": "insufficient_stock",
+                "message": f"Insufficient stock for item ID {item_id}.",
+            }
+        ), 409
+
+    logger.info(
+        "Stock decreased for item ID %d: %d -> %d",
         item_id,
         current_book.quantity,
         updated_book.quantity,
