@@ -144,3 +144,119 @@ Missing book example:
 [CATALOG] Book info request received for item ID: 999
 [CATALOG] Book info request failed: item ID 999 not found
 ```
+
+---
+
+## Update Book Price
+
+### Endpoint
+
+`PUT /update/price/<item_id>`
+
+### Purpose
+
+Update the price of a specific book in the Catalog service.
+
+The new price is provided as JSON in the request body and is stored
+persistently in the SQLite catalog database.
+
+### Path Parameter
+
+- `item_id` — The integer identifier of the book whose price will be updated.
+
+### Request Body
+
+The request body must contain a non-negative numeric `price` value.
+
+Example:
+
+```json
+{
+  "price": 55.0
+}
+```
+
+### Example Request
+
+`PUT /update/price/2`
+
+Request body:
+
+```json
+{
+  "price": 55.0
+}
+```
+
+### Successful Response
+
+**Status:** `200 OK`
+
+```json
+{
+  "title": "RPCs for Noobs",
+  "quantity": 5,
+  "price": 55.0
+}
+```
+
+The returned object represents the current catalog information after the
+price update has been persisted.
+
+### Book Not Found
+
+If the requested item ID does not exist, the service returns
+`404 Not Found`.
+
+```json
+{
+  "error": "book_not_found",
+  "message": "Book with item ID 999 was not found."
+}
+```
+
+### Missing Price
+
+If the request body does not contain a `price` field, the service returns
+`400 Bad Request`.
+
+```json
+{
+  "error": "invalid_request",
+  "message": "Request body must contain a price."
+}
+```
+
+### Invalid Price
+
+The price must be a non-negative number. Negative or non-numeric values
+are rejected with `400 Bad Request`.
+
+```json
+{
+  "error": "invalid_price",
+  "message": "Price must be a non-negative number."
+}
+```
+
+### Status Codes
+
+| Status Code       | Meaning                                            |
+| ----------------- | -------------------------------------------------- |
+| `200 OK`          | The book price was successfully updated.           |
+| `400 Bad Request` | The price is missing or invalid.                   |
+| `404 Not Found`   | No catalog book exists with the requested item ID. |
+
+### Logging
+
+The Catalog service records price update requests and successful changes.
+
+Example:
+
+```text
+[CATALOG] Price update request received for item ID: 2
+[CATALOG] Price updated for item ID 2: 50.00 -> 55.00
+```
+
+Invalid and missing-item update attempts are also recorded as warning
+messages.

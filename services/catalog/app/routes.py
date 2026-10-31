@@ -7,8 +7,7 @@ returns JSON responses, and records meaningful service activity in the logs.
 
 import logging
 
-from flask import Blueprint, current_app, jsonify
-
+from flask import Blueprint, current_app, jsonify, request
 
 # ---------------------------------------------------------------------------
 # Catalog Blueprint
@@ -78,3 +77,88 @@ def get_book_info(item_id):
     )
 
     return jsonify(book.to_info()), 200
+
+# ---------------------------------------------------------------------------
+# Price Update API
+# ---------------------------------------------------------------------------
+
+@catalog_bp.put("/update/price/<int:item_id>")
+def update_book_price(item_id):
+    """Update the price of a specific catalog book.
+
+    The request body must contain a non-negative numeric ``price`` value.
+    A successful request updates the persistent catalog and returns the
+    book's current title, quantity, and updated price.
+
+    If the requested book does not exist, the endpoint returns HTTP 404.
+    Invalid or missing price values return HTTP 400.
+    """
+    repository = current_app.extensions["catalog_repository"]
+
+    logger.info("Price update request received for item ID: %d", item_id)
+
+    # Read the JSON request body. Using silent=True prevents Flask from
+    # generating its own error response when the body is missing or invalid.
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict) or "price" not in data:
+        logger.warning(
+            "Price update rejected for item ID %d: missing price",
+            item_id,
+        )
+
+        return jsonify(
+            {
+                "error": "invalid_request",
+                "message": "Request body must contain a price.",
+            }
+        ), 400
+
+    new_price = data["price"]
+
+    # A valid price must be numeric and non-negative. bool is explicitly
+    # rejected because Python considers bool a subclass of int.
+    if (
+        not isinstance(new_price, (int, float))
+        or isinstance(new_price, bool)
+        or new_price < 0
+    ):
+        logger.warning(
+            "Price update rejected for item ID %d: invalid price",
+            item_id,
+        )
+
+        return jsonify(
+            {
+                "error": "invalid_price",
+                "message": "Price must be a non-negative number.",
+            }
+        ), 400
+
+    # Retrieve the current book so the previous price can be included in
+    # the service log after a successful update.
+    current_book = repository.get_book_by_id(item_id)
+
+    if current_book is None:
+        logger.warning(
+            "Price update failed: item ID %d not found",
+            item_id,
+        )
+
+        return jsonify(
+            {
+                "error": "book_not_found",
+                "message": f"Book with item ID {item_id} was not found.",
+            }
+        ), 404
+
+    updated_book = repository.update_price(item_id, new_price)
+
+    logger.info(
+        "Price updated for item ID %d: %.2f -> %.2f",
+        item_id,
+        current_book.price,
+        updated_book.price,
+    )
+
+    return jsonify(updated_book.to_info()), 200

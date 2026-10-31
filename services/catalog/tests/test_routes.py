@@ -99,3 +99,83 @@ def test_info_returns_not_found_for_missing_book(client):
         "error": "book_not_found",
         "message": "Book with item ID 999 was not found.",
     }
+
+# ---------------------------------------------------------------------------
+# Price Update API tests
+# ---------------------------------------------------------------------------
+
+def test_update_price_changes_book_price(client):
+    """Verify that a valid price update changes the stored book price."""
+    response = client.put(
+        "/update/price/2",
+        json={"price": 55.0},
+    )
+
+    assert response.status_code == 200
+    assert response.get_json() == {
+        "title": "RPCs for Noobs",
+        "quantity": 5,
+        "price": 55.0,
+    }
+
+    # Verify that the update was persisted and is visible through the Info API.
+    info_response = client.get("/info/2")
+
+    assert info_response.status_code == 200
+    assert info_response.get_json()["price"] == 55.0
+
+
+def test_update_price_returns_not_found_for_missing_book(client):
+    """Verify that updating a nonexistent book returns HTTP 404."""
+    response = client.put(
+        "/update/price/999",
+        json={"price": 55.0},
+    )
+
+    assert response.status_code == 404
+    assert response.get_json() == {
+        "error": "book_not_found",
+        "message": "Book with item ID 999 was not found.",
+    }
+
+
+def test_update_price_rejects_missing_price(client):
+    """Verify that a request without a price value returns HTTP 400."""
+    response = client.put(
+        "/update/price/2",
+        json={},
+    )
+
+    assert response.status_code == 400
+    assert response.get_json() == {
+        "error": "invalid_request",
+        "message": "Request body must contain a price.",
+    }
+
+
+def test_update_price_rejects_negative_price(client):
+    """Verify that a negative book price is rejected."""
+    response = client.put(
+        "/update/price/2",
+        json={"price": -1},
+    )
+
+    assert response.status_code == 400
+    assert response.get_json() == {
+        "error": "invalid_price",
+        "message": "Price must be a non-negative number.",
+    }
+
+
+def test_update_price_rejects_non_numeric_price(client):
+    """Verify that a non-numeric book price is rejected."""
+    response = client.put(
+        "/update/price/2",
+        json={"price": "fifty"},
+    )
+
+    assert response.status_code == 400
+    assert response.get_json() == {
+        "error": "invalid_price",
+        "message": "Price must be a non-negative number.",
+    }
