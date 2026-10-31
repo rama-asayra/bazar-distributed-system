@@ -260,3 +260,124 @@ Example:
 
 Invalid and missing-item update attempts are also recorded as warning
 messages.
+
+---
+
+## Increase Book Stock
+
+### Endpoint
+
+`PUT /update/stock/increase/<item_id>`
+
+### Purpose
+
+Increase the available stock quantity of a specific book in the Catalog
+service.
+
+The number of additional copies is provided as JSON in the request body.
+The updated quantity is stored persistently in the SQLite catalog database.
+
+### Path Parameter
+
+- `item_id` — The integer identifier of the book whose stock will be increased.
+
+### Request Body
+
+The request body must contain a positive integer `amount` value.
+
+Example:
+
+```json
+{
+  "amount": 3
+}
+```
+
+### Example Request
+
+`PUT /update/stock/increase/2`
+
+Request body:
+
+```json
+{
+  "amount": 3
+}
+```
+
+### Successful Response
+
+**Status:** `200 OK`
+
+For example, if the current quantity is `5`, increasing the stock by `3`
+returns:
+
+```json
+{
+  "title": "RPCs for Noobs",
+  "quantity": 8,
+  "price": 50.0
+}
+```
+
+The returned object represents the current catalog information after the
+stock increase has been persisted.
+
+### Book Not Found
+
+If the requested item ID does not exist, the service returns
+`404 Not Found`.
+
+```json
+{
+  "error": "book_not_found",
+  "message": "Book with item ID 999 was not found."
+}
+```
+
+### Missing Amount
+
+If the request body does not contain an `amount` field, the service returns
+`400 Bad Request`.
+
+```json
+{
+  "error": "invalid_request",
+  "message": "Request body must contain an amount."
+}
+```
+
+### Invalid Amount
+
+The amount must be a positive integer. Zero, negative, decimal, and
+non-integer values are rejected with `400 Bad Request`.
+
+```json
+{
+  "error": "invalid_amount",
+  "message": "Amount must be a positive integer."
+}
+```
+
+### Status Codes
+
+| Status Code       | Meaning                                            |
+| ----------------- | -------------------------------------------------- |
+| `200 OK`          | The book stock was successfully increased.         |
+| `400 Bad Request` | The amount is missing or invalid.                  |
+| `404 Not Found`   | No catalog book exists with the requested item ID. |
+
+### Logging
+
+The Catalog service records stock increase requests and successful quantity
+changes.
+
+Example:
+
+```text
+[CATALOG] Stock increase request received for item ID: 2
+[CATALOG] Stock increased for item ID 2: 5 -> 8
+```
+
+Invalid and missing-item update attempts are also recorded as warning
+messages.

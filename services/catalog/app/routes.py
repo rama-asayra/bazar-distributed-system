@@ -162,3 +162,89 @@ def update_book_price(item_id):
     )
 
     return jsonify(updated_book.to_info()), 200
+
+# ---------------------------------------------------------------------------
+# Stock Increase API
+# ---------------------------------------------------------------------------
+
+@catalog_bp.put("/update/stock/increase/<int:item_id>")
+def increase_book_stock(item_id):
+    """Increase the available stock of a specific catalog book.
+
+    The request body must contain a positive integer ``amount`` value.
+    A successful request increases the book quantity in persistent storage
+    and returns the book's current title, updated quantity, and price.
+
+    If the requested book does not exist, the endpoint returns HTTP 404.
+    Invalid or missing amount values return HTTP 400.
+    """
+    repository = current_app.extensions["catalog_repository"]
+
+    logger.info("Stock increase request received for item ID: %d", item_id)
+
+    # Read the JSON request body. Using silent=True allows this route to
+    # return a consistent JSON error when the body is missing or malformed.
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict) or "amount" not in data:
+        logger.warning(
+            "Stock increase rejected for item ID %d: missing amount",
+            item_id,
+        )
+
+        return jsonify(
+            {
+                "error": "invalid_request",
+                "message": "Request body must contain an amount.",
+            }
+        ), 400
+
+    amount = data["amount"]
+
+    # Stock represents a number of book copies, so the increase amount must
+    # be a positive integer. bool is rejected explicitly because Python
+    # considers bool a subclass of int.
+    if (
+        not isinstance(amount, int)
+        or isinstance(amount, bool)
+        or amount <= 0
+    ):
+        logger.warning(
+            "Stock increase rejected for item ID %d: invalid amount",
+            item_id,
+        )
+
+        return jsonify(
+            {
+                "error": "invalid_amount",
+                "message": "Amount must be a positive integer.",
+            }
+        ), 400
+
+    # Verify that the requested catalog item exists before attempting the
+    # stock update so the API can return a clear 404 response.
+    current_book = repository.get_book_by_id(item_id)
+
+    if current_book is None:
+        logger.warning(
+            "Stock increase failed: item ID %d not found",
+            item_id,
+        )
+
+        return jsonify(
+            {
+                "error": "book_not_found",
+                "message": f"Book with item ID {item_id} was not found.",
+            }
+        ), 404
+
+    updated_book = repository.increase_stock(item_id, amount)
+
+    logger.info(
+        "Stock increased for item ID %d: %d -> %d",
+        item_id,
+        current_book.quantity,
+        updated_book.quantity,
+    )
+
+    return jsonify(updated_book.to_info()), 200
