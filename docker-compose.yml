@@ -1,0 +1,14 @@
+services:
+  catalog:
+    build:
+      context: ./services/catalog
+    container_name: bazar-catalog
+    ports:
+      - "5001:5001"
+    environment:
+      DATABASE_PATH: /app/data/catalog.db
+    volumes:
+      - catalog-data:/app/data
+
+volumes:
+  catalog-data:
