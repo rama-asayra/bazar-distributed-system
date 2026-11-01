@@ -21,12 +21,7 @@ from contextlib import closing
 from .models import Book
 
 
-# ---------------------------------------------------------------------------
 # Initial catalog data
-# ---------------------------------------------------------------------------
-
-# Book IDs, titles, and topics come from the project specification.
-# Quantity and price values are initial seed/test data.
 SEED_BOOKS = [
     (
         1,
@@ -70,9 +65,7 @@ CREATE TABLE IF NOT EXISTS books (
 """
 
 
-# ---------------------------------------------------------------------------
 # Repository exceptions
-# ---------------------------------------------------------------------------
 
 class BookNotFound(Exception):
     """Raised when the requested book does not exist."""
@@ -82,9 +75,7 @@ class InsufficientStock(Exception):
     """Raised when a stock decrease exceeds the available quantity."""
 
 
-# ---------------------------------------------------------------------------
 # Catalog repository
-# ---------------------------------------------------------------------------
 
 class CatalogRepository:
     """Provide persistent storage operations for catalog books."""
@@ -103,9 +94,7 @@ class CatalogRepository:
 
         return connection
 
-    # -----------------------------------------------------------------------
     # Database initialization
-    # -----------------------------------------------------------------------
 
     def init_db(self):
         """Create the database schema and seed the initial catalog if empty."""
@@ -136,9 +125,7 @@ class CatalogRepository:
                     SEED_BOOKS,
                 )
 
-    # -----------------------------------------------------------------------
     # Queries
-    # -----------------------------------------------------------------------
 
     def get_book_by_id(self, item_id):
         """Return a Book by item ID, or None if it does not exist."""
@@ -169,9 +156,7 @@ class CatalogRepository:
 
         return [Book.from_row(row) for row in rows]
 
-    # -----------------------------------------------------------------------
     # Updates
-    # -----------------------------------------------------------------------
 
     def update_price(self, item_id, new_price):
         """Update a book's price and return the updated Book."""

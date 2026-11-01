@@ -20,8 +20,6 @@ def configure_logging(level):
     logger = logging.getLogger("catalog")
     logger.setLevel(level)
 
-    # Add the console handler only once to prevent duplicate log messages
-    # when multiple application instances are created during testing.
     if not logger.handlers:
         handler = logging.StreamHandler(sys.stdout)
         handler.setFormatter(
@@ -36,29 +34,15 @@ def configure_logging(level):
 
 def create_app(test_config=None):
     """Create and configure the Catalog Flask application.
-
-    Args:
-        test_config:
-            Optional configuration values that override the default Catalog
-            configuration. This is primarily used by automated API tests.
-
-    Returns:
-        Flask: The configured Catalog service application.
     """
     app = Flask(__name__)
     app.config.from_object(Config)
 
-    # Allow automated tests to replace settings such as the database path
-    # without modifying the normal service configuration.
     if test_config:
         app.config.update(test_config)
 
-    # Configure service-specific logging before processing requests.
     configure_logging(app.config["LOG_LEVEL"])
 
-    # Initialize the Catalog repository using the configured SQLite database.
-    # The repository itself does not keep a shared database connection;
-    # each operation opens its own short-lived SQLite connection.
     repository = CatalogRepository(app.config["DATABASE_PATH"])
     repository.init_db()
 

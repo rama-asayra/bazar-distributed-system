@@ -13,9 +13,7 @@ import pytest
 from app import create_app
 
 
-# ---------------------------------------------------------------------------
 # Test application setup
-# ---------------------------------------------------------------------------
 
 @pytest.fixture
 def app(tmp_path):
@@ -38,9 +36,7 @@ def client(app):
     """Create an HTTP test client for the Catalog application."""
     return app.test_client()
 
-# ---------------------------------------------------------------------------
 # Search API tests
-# ---------------------------------------------------------------------------
 
 def test_search_returns_matching_books(client):
     """Verify that searching a valid topic returns the expected books."""
@@ -74,9 +70,7 @@ def test_search_returns_empty_array_for_unknown_topic(client):
     assert response.status_code == 200
     assert response.get_json() == []
 
-# ---------------------------------------------------------------------------
 # Book Info API tests
-# ---------------------------------------------------------------------------
 
 def test_info_returns_book_details(client):
     """Verify that requesting an existing item returns its catalog details."""
@@ -100,9 +94,7 @@ def test_info_returns_not_found_for_missing_book(client):
         "message": "Book with item ID 999 was not found.",
     }
 
-# ---------------------------------------------------------------------------
 # Price Update API tests
-# ---------------------------------------------------------------------------
 
 def test_update_price_changes_book_price(client):
     """Verify that a valid price update changes the stored book price."""
@@ -118,7 +110,6 @@ def test_update_price_changes_book_price(client):
         "price": 55.0,
     }
 
-    # Verify that the update was persisted and is visible through the Info API.
     info_response = client.get("/info/2")
 
     assert info_response.status_code == 200
@@ -180,9 +171,7 @@ def test_update_price_rejects_non_numeric_price(client):
         "message": "Price must be a non-negative number.",
     }
 
-# ---------------------------------------------------------------------------
 # Stock Increase API tests
-# ---------------------------------------------------------------------------
 
 def test_increase_stock_changes_book_quantity(client):
     """Verify that a valid stock increase changes the stored quantity."""
@@ -198,8 +187,6 @@ def test_increase_stock_changes_book_quantity(client):
         "price": 50.0,
     }
 
-    # Verify that the new quantity was persisted and is visible through
-    # the Info API after the stock update.
     info_response = client.get("/info/2")
 
     assert info_response.status_code == 200
@@ -275,9 +262,7 @@ def test_increase_stock_rejects_non_integer_amount(client):
         "message": "Amount must be a positive integer.",
     }
 
-# ---------------------------------------------------------------------------
 # Stock Decrease API tests
-# ---------------------------------------------------------------------------
 
 def test_decrease_stock_changes_book_quantity(client):
     """Verify that a valid stock decrease changes the stored quantity."""
@@ -293,8 +278,6 @@ def test_decrease_stock_changes_book_quantity(client):
         "price": 50.0,
     }
 
-    # Verify that the new quantity was persisted and is visible through
-    # the Info API after the stock update.
     info_response = client.get("/info/2")
 
     assert info_response.status_code == 200
@@ -384,7 +367,6 @@ def test_decrease_stock_rejects_insufficient_stock_without_changing_quantity(cli
         "message": "Insufficient stock for item ID 2.",
     }
 
-    # Verify that the failed decrease did not modify the stored quantity.
     info_response = client.get("/info/2")
 
     assert info_response.status_code == 200

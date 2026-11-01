@@ -44,7 +44,7 @@ def test_database_initialization_seeds_catalog(repository):
         assert book.title == expected_title
 
 def test_seeded_book_contains_expected_catalog_data(repository):
-    """Verify the seeded data for the catalog item shown in the specification."""
+    """Verify the seeded data for the catalog item shown in the specification"""
     book = repository.get_book_by_id(2)
 
     assert book is not None
@@ -53,9 +53,7 @@ def test_seeded_book_contains_expected_catalog_data(repository):
     assert book.quantity == 5
     assert book.price == 50.0
 
-# ---------------------------------------------------------------------------
 # Query tests
-# ---------------------------------------------------------------------------
 
 def test_get_book_by_id_returns_expected_book(repository):
     """Verify that an existing book can be retrieved using its item ID."""
@@ -96,9 +94,7 @@ def test_get_books_by_topic_returns_empty_list_for_unknown_topic(repository):
 
     assert books == []
 
-# ---------------------------------------------------------------------------
 # Update tests
-# ---------------------------------------------------------------------------
 
 def test_update_price_changes_and_persists_price(repository):
     """Verify that updating a price changes the value stored in the database."""
@@ -143,9 +139,7 @@ def test_decrease_stock_changes_and_persists_quantity(repository):
     assert stored_book is not None
     assert stored_book.quantity == original_book.quantity - 2
 
-# ---------------------------------------------------------------------------
 # Validation and error-handling tests
-# ---------------------------------------------------------------------------
 
 def test_update_price_raises_error_for_missing_book(repository):
     """Verify that updating the price of a nonexistent book is rejected."""
@@ -199,25 +193,15 @@ def test_decrease_stock_rejects_insufficient_stock_without_changing_quantity(
     assert stored_book is not None
     assert stored_book.quantity == original_book.quantity
 
-# ---------------------------------------------------------------------------
 # Concurrency tests
-# ---------------------------------------------------------------------------
 
 def test_concurrent_stock_decrease_prevents_overselling(repository):
     """Verify that concurrent stock decreases cannot oversell a book.
-
-    The book stock is first reduced to one item. Two workers then attempt
-    to purchase that final item at the same time.
-
-    Exactly one operation must succeed, the other must fail with
-    InsufficientStock, and the final stored quantity must be zero.
     """
     book = repository.get_book_by_id(1)
 
     assert book is not None
 
-    # Reduce the available stock to exactly one item before starting
-    # the concurrent operations.
     repository.decrease_stock(1, book.quantity - 1)
 
     def decrease_once():
@@ -228,15 +212,12 @@ def test_concurrent_stock_decrease_prevents_overselling(repository):
         except InsufficientStock:
             return "INSUFFICIENT_STOCK"
 
-    # Run two stock-decrease operations concurrently against the final item.
     with ThreadPoolExecutor(max_workers=2) as executor:
         results = list(executor.map(lambda _: decrease_once(), range(2)))
 
-    # Only one request may obtain the final available item.
     assert results.count("SUCCESS") == 1
     assert results.count("INSUFFICIENT_STOCK") == 1
 
-    # The database must finish with zero stock and must never oversell.
     stored_book = repository.get_book_by_id(1)
 
     assert stored_book is not None
