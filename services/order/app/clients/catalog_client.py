@@ -2,59 +2,70 @@ import logging
 
 import requests
 
-from ..config import CATALOG_URL, CATALOG_TIMEOUT
+from ..config import CATALOG_TIMEOUT, CATALOG_URL
 
 log = logging.getLogger(__name__)
 
 
 class CatalogError(Exception):
-    """Base class for all problems when talking to the Catalog."""
+    """Base class for Catalog communication errors."""
 
 
 class ItemNotFound(CatalogError):
-    """The Catalog says this book does not exist (HTTP 404)."""
+    """The requested book does not exist."""
 
 
 class OutOfStock(CatalogError):
-    """The Catalog refused to decrement because stock is too low (HTTP 409)."""
+    """Catalog cannot fulfill the requested stock decrease."""
 
 
 class CatalogUnavailable(CatalogError):
-    """The Catalog is down, too slow, or returned something unexpected."""
+    """Catalog is unreachable or returned an invalid response."""
+
+
+def _json_object(response: requests.Response) -> dict:
+    try:
+        data = response.json()
+    except ValueError as exc:
+        raise CatalogUnavailable("Invalid JSON response from Catalog") from exc
+    if not isinstance(data, dict):
+        raise CatalogUnavailable("Unexpected JSON response from Catalog")
+    return data
 
 
 def get_item(item_id: int) -> dict:
-    """Ask the Catalog for a book's details.
-
-    Returns e.g. {"title": "RPCs for Noobs", "quantity": 5, "price": 50}.
-    """
+    """Retrieve a book from the Catalog service."""
     url = f"{CATALOG_URL}/info/{item_id}"
     try:
-        resp = requests.get(url, timeout=CATALOG_TIMEOUT)
+        response = requests.get(url, timeout=CATALOG_TIMEOUT)
     except requests.RequestException as exc:
-        log.error("Catalog unreachable (GET %s): %s", url, exc)
+        log.error("Catalog GET failed (%s): %s", url, exc)
         raise CatalogUnavailable(str(exc)) from exc
 
-    if resp.status_code == 404:
+    if response.status_code == 404:
         raise ItemNotFound(f"item {item_id} not found")
-    if resp.status_code != 200:
-        raise CatalogUnavailable(f"unexpected status {resp.status_code}")
-    return resp.json()
+    if response.status_code != 200:
+        raise CatalogUnavailable(f"Unexpected Catalog status: {response.status_code}")
+
+    item = _json_object(response)
+    if not isinstance(item.get("title"), str) or not isinstance(item.get("quantity"), int) or isinstance(item.get("quantity"), bool):
+        raise CatalogUnavailable("Missing or invalid book fields from Catalog")
+    return item
 
 
 def decrement_stock(item_id: int) -> dict:
-    """Ask the Catalog to reduce the stock of a book by one."""
-    url = f"{CATALOG_URL}/update/{item_id}"
+    """Decrease stock by one using the Catalog's atomic update API."""
+    url = f"{CATALOG_URL}/update/stock/decrease/{item_id}"
     try:
-        resp = requests.put(url, json={"quantity_delta": -1}, timeout=CATALOG_TIMEOUT)
+        response = requests.put(url, json={"amount": 1}, timeout=CATALOG_TIMEOUT)
     except requests.RequestException as exc:
-        log.error("Catalog unreachable (PUT %s): %s", url, exc)
+        log.error("Catalog PUT failed (%s): %s", url, exc)
         raise CatalogUnavailable(str(exc)) from exc
 
-    if resp.status_code == 404:
+    if response.status_code == 404:
         raise ItemNotFound(f"item {item_id} not found")
-    if resp.status_code == 409:
+    if response.status_code == 409:
         raise OutOfStock(f"item {item_id} is out of stock")
-    if resp.status_code != 200:
-        raise CatalogUnavailable(f"unexpected status {resp.status_code}")
-    return resp.json()
+    if response.status_code != 200:
+        raise CatalogUnavailable(f"Unexpected Catalog status: {response.status_code}")
+    return _json_object(response)
