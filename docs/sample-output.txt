@@ -1,0 +1,338 @@
+BAZAR.COM - DISTRIBUTED ONLINE BOOK STORE
+LAB 1 - ACTUAL PROGRAM OUTPUT
+==========================================
+
+Environment:
+- Platform: Windows PowerShell
+- Deployment: Docker Compose
+- Backend Framework: Python Flask
+- Database: SQLite
+- Services:
+  Frontend: http://localhost:5000
+  Catalog:  http://localhost:5001
+  Order:    http://localhost:5002
+
+All outputs below were collected from actual executions on November 6, 2026.
+
+==========================================
+TEST 1 - FRONTEND HEALTH CHECK
+==========================================
+
+Request:
+GET http://localhost:5000/health
+
+HTTP Status: 200 OK
+
+Response:
+{"service":"frontend","status":"ok"}
+
+Frontend Log:
+2026-11-06 20:09:08,710 - INFO - 172.18.0.1 - - [06/Nov/2026 20:09:08] "GET /health HTTP/1.1" 200 -
+
+Result: PASS
+
+==========================================
+TEST 2 - SEARCH BOOKS BY TOPIC
+==========================================
+
+Request:
+GET http://localhost:5000/search/distributed%20systems
+
+HTTP Status: 200 OK
+
+Response:
+[
+  {
+    "id": 1,
+    "title": "How to get a good grade in DOS in 40 minutes a day"
+  },
+  {
+    "id": 2,
+    "title": "RPCs for Noobs"
+  }
+]
+
+Catalog Logs:
+20:10:13 [CATALOG] Search request received for topic: distributed systems
+20:10:13 [CATALOG] Search completed for topic 'distributed systems' with 2 result(s)
+172.18.0.4 - - [06/Nov/2026 20:10:13] "GET /search/distributed%20systems HTTP/1.1" 200 -
+
+Result: PASS
+
+==========================================
+TEST 3 - GET BOOK INFORMATION
+==========================================
+
+Request:
+GET http://localhost:5000/info/2
+
+HTTP Status: 200 OK
+
+Response:
+{
+  "price": 50.0,
+  "quantity": 2,
+  "title": "RPCs for Noobs"
+}
+
+Catalog Logs:
+20:11:22 [CATALOG] Book info request received for item ID: 2
+20:11:22 [CATALOG] Book info request completed for item ID 2: RPCs for Noobs
+172.18.0.4 - - [06/Nov/2026 20:11:22] "GET /info/2 HTTP/1.1" 200 -
+
+Result: PASS
+
+==========================================
+TEST 4 - SUCCESSFUL BOOK PURCHASE
+==========================================
+
+Request:
+POST http://localhost:5000/purchase/2
+
+HTTP Status: 201 CREATED
+
+Response:
+{
+  "message": "bought book RPCs for Noobs",
+  "order": {
+    "created_at": "2026-11-06T20:12:34.941773+00:00",
+    "id": 3,
+    "item_id": 2,
+    "title": "RPCs for Noobs"
+  }
+}
+
+Order Logs:
+2026-11-06 20:12:34,954 [ORDER] INFO bought book RPCs for Noobs
+2026-11-06 20:12:34,964 [ORDER] INFO 172.18.0.4 - - [06/Nov/2026 20:12:34] "POST /purchase/2 HTTP/1.1" 201 -
+
+Catalog Logs:
+20:12:34 [CATALOG] Book info request received for item ID: 2
+20:12:34 [CATALOG] Book info request completed for item ID 2: RPCs for Noobs
+20:12:34 [CATALOG] Stock decrease request received for item ID: 2
+20:12:34 [CATALOG] Stock decreased for item ID 2: 2 -> 1
+
+Stock Verification:
+Before Purchase: 2
+After Purchase:  1
+
+Result: PASS
+
+==========================================
+TEST 5 - ORDER HISTORY
+==========================================
+
+Request:
+GET http://localhost:5002/orders
+
+HTTP Status: 200 OK
+
+Response:
+[
+  {
+    "created_at": "2026-11-06T19:02:36.594918+00:00",
+    "id": 1,
+    "item_id": 2,
+    "title": "RPCs for Noobs"
+  },
+  {
+    "created_at": "2026-11-06T19:38:02.538325+00:00",
+    "id": 2,
+    "item_id": 2,
+    "title": "RPCs for Noobs"
+  },
+  {
+    "created_at": "2026-11-06T20:12:34.941773+00:00",
+    "id": 3,
+    "item_id": 2,
+    "title": "RPCs for Noobs"
+  }
+]
+
+Result: PASS
+
+==========================================
+TEST 6 - UPDATE BOOK PRICE
+==========================================
+
+Request:
+PUT http://localhost:5001/update/price/2
+
+Request Body:
+{"price":55.0}
+
+HTTP Status: 200 OK
+
+Response:
+{
+  "price": 55.0,
+  "quantity": 1,
+  "title": "RPCs for Noobs"
+}
+
+Catalog Logs:
+20:16:22 [CATALOG] Price update request received for item ID: 2
+20:16:22 [CATALOG] Price updated for item ID 2: 50.00 -> 55.00
+172.18.0.1 - - [06/Nov/2026 20:16:22] "PUT /update/price/2 HTTP/1.1" 200 -
+
+Result: PASS
+
+==========================================
+TEST 7 - INCREASE BOOK STOCK
+==========================================
+
+Request:
+PUT http://localhost:5001/update/stock/increase/2
+
+Request Body:
+{"amount":3}
+
+HTTP Status: 200 OK
+
+Response:
+{
+  "price": 55.0,
+  "quantity": 4,
+  "title": "RPCs for Noobs"
+}
+
+Catalog Logs:
+20:17:12 [CATALOG] Stock increase request received for item ID: 2
+20:17:12 [CATALOG] Stock increased for item ID 2: 1 -> 4
+172.18.0.1 - - [06/Nov/2026 20:17:12] "PUT /update/stock/increase/2 HTTP/1.1" 200 -
+
+Result: PASS
+
+==========================================
+TEST 8 - DECREASE BOOK STOCK
+==========================================
+
+Request:
+PUT http://localhost:5001/update/stock/decrease/2
+
+Request Body:
+{"amount":1}
+
+HTTP Status: 200 OK
+
+Response:
+{
+  "price": 55.0,
+  "quantity": 3,
+  "title": "RPCs for Noobs"
+}
+
+Catalog Logs:
+20:17:55 [CATALOG] Stock decrease request received for item ID: 2
+20:17:55 [CATALOG] Stock decreased for item ID 2: 4 -> 3
+172.18.0.1 - - [06/Nov/2026 20:17:55] "PUT /update/stock/decrease/2 HTTP/1.1" 200 -
+
+Result: PASS
+
+==========================================
+TEST 9 - INSUFFICIENT STOCK
+==========================================
+
+Request:
+PUT http://localhost:5001/update/stock/decrease/2
+
+Request Body:
+{"amount":10}
+
+HTTP Status: 409 CONFLICT
+
+Response:
+{
+  "error": "insufficient_stock",
+  "message": "Insufficient stock for item ID 2."
+}
+
+Catalog Logs:
+20:18:53 [CATALOG] Stock decrease request received for item ID: 2
+20:18:53 [CATALOG] Stock decrease failed for item ID 2: insufficient stock (available: 3, requested: 10)
+172.18.0.1 - - [06/Nov/2026 20:18:53] "PUT /update/stock/decrease/2 HTTP/1.1" 409 -
+
+Stock Verification:
+Before Request: 3
+After Request:  3
+
+Result: PASS
+
+==========================================
+TEST 10 - PURCHASE NONEXISTENT BOOK
+==========================================
+
+Request:
+POST http://localhost:5002/purchase/999
+
+HTTP Status: 404 NOT FOUND
+
+Response:
+{"error":"Item not found"}
+
+Order Logs:
+2026-11-06 20:20:15,664 [ORDER] WARNING Purchase failed: item 999 not found
+2026-11-06 20:20:15,673 [ORDER] INFO 172.18.0.1 - - [06/Nov/2026 20:20:15] "POST /purchase/999 HTTP/1.1" 404 -
+
+Result: PASS
+
+==========================================
+TEST 11 - OUT-OF-STOCK PURCHASE
+==========================================
+
+Preparation:
+The stock of book ID 2 was temporarily decreased from 3 to 0.
+
+Request:
+POST http://localhost:5002/purchase/2
+
+HTTP Status: 409 CONFLICT
+
+Response:
+{"error":"Item is out of stock"}
+
+Order Logs:
+2026-11-06 20:22:17,374 [ORDER] WARNING Purchase failed: item 2 out of stock
+2026-11-06 20:22:17,375 [ORDER] INFO 172.18.0.1 - - [06/Nov/2026 20:22:17] "POST /purchase/2 HTTP/1.1" 409 -
+
+Result: PASS
+
+==========================================
+TEST DATA RESTORATION
+==========================================
+
+After completing the tests, the book's stock and price were restored.
+
+Book ID: 2
+Title: RPCs for Noobs
+Final Price: 50.0
+Final Quantity: 3
+
+==========================================
+TEST SUMMARY
+==========================================
+
+1. Frontend Health Check         PASS
+2. Search Books                  PASS
+3. Get Book Information          PASS
+4. Successful Purchase           PASS
+5. Order History                 PASS
+6. Update Book Price             PASS
+7. Increase Stock                PASS
+8. Decrease Stock                PASS
+9. Insufficient Stock            PASS
+10. Nonexistent Book Purchase    PASS
+11. Out-of-Stock Purchase        PASS
+
+Total: 11 integration/API test scenarios passed.
+
+Additional automated unit tests executed earlier:
+- Catalog Service: 40 passed
+- Order Service: 31 passed
+- Frontend Service: 29 passed
+
+Total automated unit tests: 100 passed.
+
+The recorded results demonstrate REST communication between the three services, successful order processing, inventory updates, error handling, and request logging.
+
+END OF ACTUAL PROGRAM OUTPUT
