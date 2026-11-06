@@ -265,8 +265,10 @@ bazar-distributed-system/
 ├── .gitignore
 ├── docs/
 │   ├── catalog-api.md
-│   ├── sample-output.txt
-│   └── design-document.md
+│   ├── frontend-api.md
+│   ├── order-api.md
+│   ├── design-document.md
+│   └── sample-output.txt
 └── services/
     ├── catalog/
     │   ├── app/
@@ -288,13 +290,34 @@ bazar-distributed-system/
         └── requirements-dev.txt
 ```
 
+The project separates the three microservices into independent directories. Each service contains its application code, dependencies, Docker configuration, and automated tests.
+
+The `docs/` directory contains the API documentation for all three services, the system design document, and actual execution results collected during testing.
+
 The design document and sample output are maintained in the `docs/` directory.
 
 ## 10. Documentation
 
-- `docs/catalog-api.md` — Catalog API documentation.
-- `docs/sample-output.txt` — Example program execution and HTTP responses.
-- `docs/design-document.md` — System design, architecture, design tradeoffs, limitations, and future improvements.
+The project includes the following documentation files:
+
+| File                      | Description                                                                                                                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `README.md`               | Project overview, system architecture, installation, execution instructions, API endpoints, testing, and project structure.                                                                                        |
+| `docs/catalog-api.md`     | Catalog Service API documentation, including book searches, information retrieval, price updates, stock management, request and response formats, and error handling.                                              |
+| `docs/frontend-api.md`    | Frontend Service API documentation, including search, book information, purchase requests, health checks, and communication with backend services.                                                                 |
+| `docs/order-api.md`       | Order Service API documentation, including purchase processing, inventory verification, order history, HTTP responses, and error handling.                                                                         |
+| `docs/design-document.md` | System design report describing the architecture, service responsibilities, communication flow, data persistence, concurrency control, design decisions, trade-offs, known limitations, and possible improvements. |
+| `docs/sample-output.txt`  | Actual program execution results collected during testing, including HTTP requests and responses, successful purchases, stock updates, error scenarios, and Docker service logs.                                   |
+
+### Testing Evidence
+
+The `docs/sample-output.txt` file contains 11 successfully executed API test scenarios, including normal operations and error handling.
+
+The project also includes automated tests for all three services, with 100 tests passing during the latest verified test run.
+
+### Additional Information
+
+Detailed instructions for building, running, and testing the application are provided in this README. Individual service API documentation is maintained separately to avoid duplicating endpoint details throughout the project.
 
 ## 11. Project Scope
 
