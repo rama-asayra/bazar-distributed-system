@@ -10,5 +10,22 @@ services:
     volumes:
       - catalog-data:/app/data
 
+  order:
+    build:
+      context: ./services/order
+    container_name: bazar-order
+    ports:
+      - "5002:5002"
+    environment:
+      ORDER_PORT: "5002"
+      ORDER_DB_PATH: /data/orders.db
+      CATALOG_URL: http://catalog:5001
+      CATALOG_TIMEOUT: "3"
+    volumes:
+      - order-data:/data
+    depends_on:
+      - catalog
+
 volumes:
   catalog-data:
+  order-data:
