@@ -39,3 +39,13 @@ class Config:
         "SYNCHRONOUS_REPLICATION", "false"
         ).strip().lower() == "true"
     )
+
+    CACHE_INVALIDATION_ENABLED = (
+    os.environ.get(
+        "CACHE_INVALIDATION_ENABLED", "false"
+    ).strip().lower() == "true"
+)
+
+CACHE_TIMEOUT = float(
+    os.environ.get("CACHE_TIMEOUT", "3")
+)

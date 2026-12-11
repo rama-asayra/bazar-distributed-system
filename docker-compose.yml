@@ -13,6 +13,8 @@ services:
       FRONTEND_URL: http://frontend:5000
       SYNCHRONOUS_REPLICATION: "true"
       WRITE_FORWARD_TIMEOUT: "15"
+      CACHE_INVALIDATION_ENABLED: "false"
+      CACHE_TIMEOUT: "3"
     volumes:
       - catalog-data:/app/data
 
@@ -30,6 +32,8 @@ services:
       FRONTEND_URL: http://frontend:5000
       SYNCHRONOUS_REPLICATION: "true"
       WRITE_FORWARD_TIMEOUT: "15"
+      CACHE_INVALIDATION_ENABLED: "false"
+      CACHE_TIMEOUT: "3"
     volumes:
       - catalog-backup-data:/app/data
 

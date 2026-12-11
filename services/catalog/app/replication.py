@@ -9,7 +9,14 @@ from .replication_client import (
     ReplicationError,
     send_snapshot,
 )
-from .write_coordinator import write_lock
+
+from .write_coordinator import (
+    write_lock,
+    release_pending_cache_entries,
+)
+
+from .cache_client import CacheInvalidationError
+
 
 replication_bp = Blueprint("replication", __name__)
 
@@ -65,6 +72,7 @@ def apply_snapshot():
     ]
 
     try:
+
         repository.replace_all_books(data["books"])
 
     except (
@@ -73,11 +81,13 @@ def apply_snapshot():
         ValueError,
         sqlite3.IntegrityError,
     ):
+
         return jsonify({
             "error": "invalid_snapshot"
         }), 400
 
     except sqlite3.Error:
+
         logger.exception("Snapshot database failure")
 
         return jsonify({
@@ -97,7 +107,7 @@ def apply_snapshot():
 
 @replication_bp.post("/internal/sync")
 def synchronize_backup():
-    """Synchronize the backup with the primary catalog."""
+    """Synchronize the backup and recover pending cache entries."""
 
     if current_app.config["REPLICA_ROLE"] != "primary":
         return jsonify({
@@ -110,8 +120,6 @@ def synchronize_backup():
             "catalog_repository"
         ]
 
-        books = repository.get_all_books()
-
         peer_url = current_app.config["PEER_URL"]
 
         timeout = current_app.config[
@@ -123,14 +131,21 @@ def synchronize_backup():
             peer_url,
         )
 
+        # Step 1: Synchronize the backup database.
         try:
+
+            books = repository.get_all_books()
+
             result = send_snapshot(
                 peer_url,
                 books,
                 timeout,
             )
 
-        except ReplicationError as exc:
+        except (
+            ReplicationError,
+            sqlite3.Error,
+        ) as exc:
 
             current_app.extensions[
                 "replication_failed"
@@ -146,13 +161,41 @@ def synchronize_backup():
                 "message": str(exc),
             }), 503
 
+        logger.info(
+            "Backup acknowledged synchronization: %d books",
+            result["book_count"],
+        )
+
+        # Step 2: Release pending cache entries only
+        # after successful replica synchronization.
+        try:
+
+            release_pending_cache_entries()
+
+        except CacheInvalidationError as exc:
+
+            current_app.extensions[
+                "replication_failed"
+            ] = True
+
+            logger.error(
+                "Cache recovery failed: %s",
+                exc,
+            )
+
+            return jsonify({
+                "error": "cache_release_failed",
+                "message": str(exc),
+            }), 503
+
+        # Step 3: Allow new writes only after both
+        # replication and cache recovery succeed.
         current_app.extensions[
             "replication_failed"
         ] = False
 
         logger.info(
-            "Backup acknowledged synchronization: %d books",
-            result["book_count"],
+            "Catalog recovery completed successfully"
         )
 
         return jsonify({
