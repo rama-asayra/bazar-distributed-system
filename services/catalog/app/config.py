@@ -4,6 +4,21 @@ import os
 
 
 class Config:
-    DATABASE_PATH = os.environ.get("DATABASE_PATH", "data/catalog.db")
+    DATABASE_PATH = os.environ.get(
+        "DATABASE_PATH", "data/catalog.db"
+    )
+
     PORT = int(os.environ.get("PORT", "5001"))
+
     LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
+
+    # Replica configuration
+    REPLICA_ID = os.environ.get("REPLICA_ID", "catalog-1")
+
+    REPLICA_ROLE = os.environ.get("REPLICA_ROLE", "primary")
+
+    PEER_URL = os.environ.get("PEER_URL", "")
+
+    FRONTEND_URL = os.environ.get(
+        "FRONTEND_URL", "http://frontend:5000"
+    )
