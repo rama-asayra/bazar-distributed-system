@@ -4,13 +4,18 @@ import os
 
 
 class Config:
+
     DATABASE_PATH = os.environ.get(
         "DATABASE_PATH", "data/catalog.db"
     )
 
-    PORT = int(os.environ.get("PORT", "5001"))
+    PORT = int(
+        os.environ.get("PORT", "5001")
+    )
 
-    LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
+    LOG_LEVEL = os.environ.get(
+        "LOG_LEVEL", "INFO"
+    )
 
     REPLICA_ID = os.environ.get(
         "REPLICA_ID", "catalog-1"
@@ -20,7 +25,9 @@ class Config:
         "REPLICA_ROLE", "primary"
     )
 
-    PEER_URL = os.environ.get("PEER_URL", "")
+    PEER_URL = os.environ.get(
+        "PEER_URL", ""
+    )
 
     FRONTEND_URL = os.environ.get(
         "FRONTEND_URL", "http://frontend:5000"
@@ -36,16 +43,16 @@ class Config:
 
     SYNCHRONOUS_REPLICATION = (
         os.environ.get(
-        "SYNCHRONOUS_REPLICATION", "false"
+            "SYNCHRONOUS_REPLICATION", "false"
         ).strip().lower() == "true"
     )
 
     CACHE_INVALIDATION_ENABLED = (
-    os.environ.get(
-        "CACHE_INVALIDATION_ENABLED", "false"
-    ).strip().lower() == "true"
-)
+        os.environ.get(
+            "CACHE_INVALIDATION_ENABLED", "false"
+        ).strip().lower() == "true"
+    )
 
-CACHE_TIMEOUT = float(
-    os.environ.get("CACHE_TIMEOUT", "3")
-)
+    CACHE_TIMEOUT = float(
+        os.environ.get("CACHE_TIMEOUT", "3")
+    )

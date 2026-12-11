@@ -20,7 +20,7 @@ from .cache_client import (
 )
 
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("catalog")
 
 write_lock = Lock()
 

@@ -6,7 +6,7 @@ import time
 import requests
 
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("catalog")
 
 
 class CacheInvalidationError(Exception):
