@@ -1,34 +1,42 @@
 import logging
 import sqlite3
-import threading
 
 from flask import Blueprint, jsonify
 
 from . import config, repository
+from . import purchase_coordinator as coordinator
+
 from .clients import catalog_client as catalog
 from .clients.catalog_client import (
     CatalogUnavailable,
     ItemNotFound,
     OutOfStock,
 )
+
 from .models import Order
+
 from .purchase_client import (
     PurchaseForwardingError,
     forward_purchase,
+)
+
+from .replication_client import (
+    ReplicationError,
+    send_snapshot,
 )
 
 
 log = logging.getLogger(__name__)
 bp = Blueprint("orders", __name__)
 
-_purchase_lock = threading.Lock()
+_purchase_lock = coordinator.purchase_lock
 
 
 @bp.post("/purchase/<int:item_id>")
 def purchase(item_id: int):
-    """Buy one copy and record the purchase."""
+    """Buy one copy and synchronize Order replicas."""
 
-    # Backup forwards writes to the primary.
+    # Backup forwards purchases to the primary.
     if config.REPLICA_ROLE == "backup":
 
         log.info(
@@ -57,85 +65,136 @@ def purchase(item_id: int):
 
         return jsonify(result), status
 
-    # Only the primary executes purchases.
+    # Primary serializes all purchase operations.
     with _purchase_lock:
 
+        log.info(
+            "Purchase lock acquired for item %s",
+            item_id,
+        )
+
         try:
-            item = catalog.get_item(item_id)
 
-            if item["quantity"] <= 0:
-                log.warning(
-                    "Purchase failed: item %s out of stock",
-                    item_id,
-                )
+            # Prevent new purchases if replication failed.
+            if (
+                config.SYNCHRONOUS_REPLICATION
+                and coordinator.replication_failed
+            ):
+                return jsonify({
+                    "error": "recovery_required",
+                    "message": (
+                        "Order replicas must be synchronized "
+                        "before accepting new purchases."
+                    ),
+                }), 503
 
+            # Step 1: Check and decrease stock.
+            try:
+
+                item = catalog.get_item(item_id)
+
+                if item["quantity"] <= 0:
+                    return jsonify({
+                        "error": "Item is out of stock"
+                    }), 409
+
+                catalog.decrement_stock(item_id)
+
+            except ItemNotFound:
+                return jsonify({
+                    "error": "Item not found"
+                }), 404
+
+            except OutOfStock:
                 return jsonify({
                     "error": "Item is out of stock"
                 }), 409
 
-            catalog.decrement_stock(item_id)
+            except CatalogUnavailable:
+                return jsonify({
+                    "error": "Catalog service unavailable"
+                }), 503
 
-        except ItemNotFound:
+            # Step 2: Save order at the primary.
+            try:
 
-            log.warning(
-                "Purchase failed: item %s not found",
-                item_id,
-            )
-
-            return jsonify({
-                "error": "Item not found"
-            }), 404
-
-        except OutOfStock:
-
-            log.warning(
-                "Purchase failed: item %s out of stock",
-                item_id,
-            )
-
-            return jsonify({
-                "error": "Item is out of stock"
-            }), 409
-
-        except CatalogUnavailable:
-
-            log.error(
-                "Purchase failed: Catalog unavailable for item %s",
-                item_id,
-            )
-
-            return jsonify({
-                "error": "Catalog service unavailable"
-            }), 503
-
-        try:
-            order = repository.add_order(
-                Order(
-                    item_id=item_id,
-                    title=item["title"],
+                order = repository.add_order(
+                    Order(
+                        item_id=item_id,
+                        title=item["title"],
+                    )
                 )
-            )
 
-        except sqlite3.Error:
+            except sqlite3.Error:
 
-            log.exception(
-                "Order record failed after stock decrement for item %s",
-                item_id,
+                log.exception(
+                    "Order record failed after stock decrement"
+                )
+
+                return jsonify({
+                    "error": (
+                        "Order could not be recorded; "
+                        "stock may have changed"
+                    )
+                }), 500
+
+            # Step 3: Synchronize backup.
+            if config.SYNCHRONOUS_REPLICATION:
+
+                try:
+
+                    orders = repository.get_orders_snapshot()
+
+                    log.info(
+                        "Replicating %d orders to backup",
+                        len(orders),
+                    )
+
+                    send_snapshot(
+                        config.PEER_URL,
+                        orders,
+                        config.REPLICATION_TIMEOUT,
+                    )
+
+                except (ReplicationError, sqlite3.Error) as exc:
+
+                    coordinator.replication_failed = True
+
+                    log.error(
+                        "Order replication failed: %s",
+                        exc,
+                    )
+
+                    return jsonify({
+                        "error": "replication_failed",
+                        "message": (
+                            "Purchase recorded at primary, "
+                            "but backup synchronization "
+                            "was not confirmed."
+                        ),
+                    }), 503
+
+                log.info(
+                    "Order backup acknowledged synchronization"
+                )
+
+            # Step 4: Return success only after acknowledgment.
+            log.info(
+                "bought book %s",
+                item["title"],
             )
 
             return jsonify({
-                "error": "Order could not be recorded; stock may have changed"
-            }), 500
+                "message": f"bought book {item['title']}",
+                "order": order.to_dict(),
+            }), 201
 
-    log.info(
-        "bought book %s",
-        item["title"],
-    )
+        finally:
 
-    return jsonify({
-        "message": f"bought book {item['title']}",
-        "order": order.to_dict(),
-    }), 201
+            log.info(
+                "Purchase lock releasing for item %s",
+                item_id,
+            )
 
 
 @bp.get("/orders")
@@ -147,9 +206,7 @@ def list_orders():
 
     except sqlite3.Error:
 
-        log.exception(
-            "Failed to read order log"
-        )
+        log.exception("Failed to read order log")
 
         return jsonify({
             "error": "Order log unavailable"

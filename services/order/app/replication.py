@@ -10,6 +10,7 @@ from .replication_client import (
     ReplicationError,
     send_snapshot,
 )
+from . import purchase_coordinator as coordinator
 
 
 replication_bp = Blueprint(
@@ -102,48 +103,57 @@ def apply_snapshot():
 
 @replication_bp.post("/internal/sync")
 def synchronize_backup():
-    """Synchronize the backup from the primary."""
+    """Synchronize backup and recover replication."""
 
     if config.REPLICA_ROLE != "primary":
+
         return jsonify({
             "error": "not_primary"
         }), 403
 
-    orders = repository.get_orders_snapshot()
+    # Use the same lock as purchase operations.
+    with coordinator.purchase_lock:
 
-    peer_url = config.PEER_URL
-    timeout = config.REPLICATION_TIMEOUT
+        try:
 
-    logger.info(
-        "Synchronizing Order backup: %d orders",
-        len(orders),
-    )
+            orders = repository.get_orders_snapshot()
 
-    try:
-        result = send_snapshot(
-            peer_url,
-            orders,
-            timeout,
-        )
+            peer_url = config.PEER_URL
 
-    except ReplicationError as exc:
+            logger.info(
+                "Synchronizing Order backup: %d orders",
+                len(orders),
+            )
 
-        logger.error(
-            "Order synchronization failed: %s",
-            exc,
+            result = send_snapshot(
+                peer_url,
+                orders,
+                config.REPLICATION_TIMEOUT,
+            )
+
+        except (ReplicationError, sqlite3.Error) as exc:
+
+            coordinator.replication_failed = True
+
+            logger.error(
+                "Order synchronization failed: %s",
+                exc,
+            )
+
+            return jsonify({
+                "error": "replication_failed",
+                "message": str(exc),
+            }), 503
+
+        # Allow purchases again after successful recovery.
+        coordinator.replication_failed = False
+
+        logger.info(
+            "Order backup acknowledged synchronization"
         )
 
         return jsonify({
-            "error": "replication_failed",
-            "message": str(exc),
-        }), 503
-
-    logger.info(
-        "Order backup acknowledged synchronization"
-    )
-
-    return jsonify({
-        "status": "synchronized",
-        "order_count": result["order_count"],
-        "peer": peer_url,
-    }), 200
+            "status": "synchronized",
+            "order_count": result["order_count"],
+            "peer": peer_url,
+        }), 200

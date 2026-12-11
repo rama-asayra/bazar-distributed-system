@@ -43,10 +43,13 @@ services:
       ORDER_PORT: "5002"
       ORDER_DB_PATH: /data/orders.db
       CATALOG_URL: http://catalog-1:5001
-      CATALOG_TIMEOUT: "3"
       REPLICA_ID: order-1
       REPLICA_ROLE: primary
       PEER_URL: http://order-2:5002
+      SYNCHRONOUS_REPLICATION: "true"
+      REPLICATION_TIMEOUT: "3"
+      PURCHASE_FORWARD_TIMEOUT: "30"
+      CATALOG_TIMEOUT: "15"
     volumes:
       - order-data:/data
     depends_on:
@@ -62,10 +65,13 @@ services:
       ORDER_PORT: "5002"
       ORDER_DB_PATH: /data/orders.db
       CATALOG_URL: http://catalog-1:5001
-      CATALOG_TIMEOUT: "3"
       REPLICA_ID: order-2
       REPLICA_ROLE: backup
       PEER_URL: http://order-1:5002
+      SYNCHRONOUS_REPLICATION: "true"
+      REPLICATION_TIMEOUT: "3"
+      PURCHASE_FORWARD_TIMEOUT: "30"
+      CATALOG_TIMEOUT: "15"
     volumes:
       - order-backup-data:/data
     depends_on:
