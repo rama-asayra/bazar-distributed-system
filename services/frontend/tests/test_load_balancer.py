@@ -1,6 +1,6 @@
 import pytest
 from concurrent.futures import ThreadPoolExecutor
-from app.clients.load_balancer import RoundRobinLoadBalancer
+from app.load_balancer import RoundRobinLoadBalancer
 
 def test_round_robin_distribution():
     balancer = RoundRobinLoadBalancer(
