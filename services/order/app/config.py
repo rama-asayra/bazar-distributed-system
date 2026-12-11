@@ -1,14 +1,32 @@
 import os
 
-# Address of the Catalog service. In Docker Compose this will be the
-# service name (e.g. http://catalog:5001), not localhost.
-CATALOG_URL = os.environ.get("CATALOG_URL", "http://localhost:5001")
+# Catalog service address
+CATALOG_URL = os.environ.get(
+    "CATALOG_URL", "http://localhost:5001"
+)
 
-# Path of the SQLite file that stores the order log.
-DB_PATH = os.environ.get("ORDER_DB_PATH", "orders.db")
+# SQLite database path
+DB_PATH = os.environ.get(
+    "ORDER_DB_PATH", "orders.db"
+)
 
-# Port this service listens on.
+# Order service port
 PORT = int(os.environ.get("ORDER_PORT", "5002"))
 
-# How long (seconds) we wait for the Catalog before giving up.
-CATALOG_TIMEOUT = float(os.environ.get("CATALOG_TIMEOUT", "3"))
+# Catalog request timeout
+CATALOG_TIMEOUT = float(
+    os.environ.get("CATALOG_TIMEOUT", "3")
+)
+
+# Replica configuration
+REPLICA_ID = os.environ.get(
+    "REPLICA_ID", "order-1"
+)
+
+REPLICA_ROLE = os.environ.get(
+    "REPLICA_ROLE", "primary"
+)
+
+PEER_URL = os.environ.get(
+    "PEER_URL", ""
+)

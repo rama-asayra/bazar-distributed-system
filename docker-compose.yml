@@ -29,10 +29,10 @@ services:
     volumes:
       - catalog-backup-data:/app/data
 
-  order:
+  order-1:
     build:
       context: ./services/order
-    container_name: bazar-order
+    container_name: bazar-order-1
     ports:
       - "5002:5002"
     environment:
@@ -40,8 +40,30 @@ services:
       ORDER_DB_PATH: /data/orders.db
       CATALOG_URL: http://catalog-1:5001
       CATALOG_TIMEOUT: "3"
+      REPLICA_ID: order-1
+      REPLICA_ROLE: primary
+      PEER_URL: http://order-2:5002
     volumes:
       - order-data:/data
+    depends_on:
+      - catalog-1
+
+  order-2:
+    build:
+      context: ./services/order
+    container_name: bazar-order-2
+    ports:
+      - "5004:5002"
+    environment:
+      ORDER_PORT: "5002"
+      ORDER_DB_PATH: /data/orders.db
+      CATALOG_URL: http://catalog-1:5001
+      CATALOG_TIMEOUT: "3"
+      REPLICA_ID: order-2
+      REPLICA_ROLE: backup
+      PEER_URL: http://order-1:5002
+    volumes:
+      - order-backup-data:/data
     depends_on:
       - catalog-1
 
@@ -54,13 +76,14 @@ services:
     environment:
       FRONTEND_PORT: "5000"
       CATALOG_URL: http://catalog-1:5001
-      ORDER_URL: http://order:5002
+      ORDER_URL: http://order-1:5002
       REQUEST_TIMEOUT: "3"
     depends_on:
       - catalog-1
-      - order
+      - order-1
 
 volumes:
   catalog-data:
   catalog-backup-data:
   order-data:
+  order-backup-data:
