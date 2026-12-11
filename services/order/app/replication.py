@@ -6,6 +6,10 @@ import sqlite3
 from flask import Blueprint, jsonify, request
 
 from . import config, repository
+from .replication_client import (
+    ReplicationError,
+    send_snapshot,
+)
 
 
 replication_bp = Blueprint(
@@ -94,4 +98,52 @@ def apply_snapshot():
     return jsonify({
         "status": "synchronized",
         "order_count": len(data["orders"]),
+    }), 200
+
+@replication_bp.post("/internal/sync")
+def synchronize_backup():
+    """Synchronize the backup from the primary."""
+
+    if config.REPLICA_ROLE != "primary":
+        return jsonify({
+            "error": "not_primary"
+        }), 403
+
+    orders = repository.get_orders_snapshot()
+
+    peer_url = config.PEER_URL
+    timeout = config.REPLICATION_TIMEOUT
+
+    logger.info(
+        "Synchronizing Order backup: %d orders",
+        len(orders),
+    )
+
+    try:
+        result = send_snapshot(
+            peer_url,
+            orders,
+            timeout,
+        )
+
+    except ReplicationError as exc:
+
+        logger.error(
+            "Order synchronization failed: %s",
+            exc,
+        )
+
+        return jsonify({
+            "error": "replication_failed",
+            "message": str(exc),
+        }), 503
+
+    logger.info(
+        "Order backup acknowledged synchronization"
+    )
+
+    return jsonify({
+        "status": "synchronized",
+        "order_count": result["order_count"],
+        "peer": peer_url,
     }), 200

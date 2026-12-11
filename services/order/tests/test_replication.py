@@ -4,7 +4,9 @@ import pytest
 
 from app import create_app, config, repository
 from app.models import Order
+from unittest.mock import patch
 
+from app.replication_client import ReplicationError
 
 @pytest.fixture
 def primary_client(tmp_path, monkeypatch):
@@ -234,3 +236,100 @@ def test_snapshot_preserves_original_order_ids(
 
     assert stored[0]["id"] == 10
     assert stored[0]["created_at"] == orders[0]["created_at"]
+
+def test_primary_synchronizes_backup(
+    primary_client, monkeypatch
+):
+    monkeypatch.setattr(
+        config,
+        "PEER_URL",
+        "http://order-2:5002",
+    )
+
+    monkeypatch.setattr(
+        config,
+        "REPLICATION_TIMEOUT",
+        3,
+    )
+
+    repository.replace_all_orders(ORDERS)
+
+    acknowledgment = {
+        "status": "synchronized",
+        "order_count": len(ORDERS),
+    }
+
+    with patch(
+        "app.replication.send_snapshot",
+        return_value=acknowledgment,
+    ) as mock_send:
+
+        response = primary_client.post(
+            "/internal/sync"
+        )
+
+        assert response.status_code == 200
+
+        assert response.get_json() == {
+            "status": "synchronized",
+            "order_count": len(ORDERS),
+            "peer": "http://order-2:5002",
+        }
+
+        mock_send.assert_called_once_with(
+            "http://order-2:5002",
+            ORDERS,
+            3,
+        )
+
+
+def test_backup_cannot_initiate_sync(
+    backup_client,
+):
+    with patch(
+        "app.replication.send_snapshot"
+    ) as mock_send:
+
+        response = backup_client.post(
+            "/internal/sync"
+        )
+
+        assert response.status_code == 403
+
+        assert response.get_json() == {
+            "error": "not_primary"
+        }
+
+        mock_send.assert_not_called()
+
+
+def test_sync_failure_returns_503(
+    primary_client, monkeypatch
+):
+    monkeypatch.setattr(
+        config,
+        "PEER_URL",
+        "http://order-2:5002",
+    )
+
+    repository.replace_all_orders(ORDERS)
+
+    with patch(
+        "app.replication.send_snapshot",
+        side_effect=ReplicationError(
+            "Order backup is unavailable."
+        ),
+    ):
+
+        response = primary_client.post(
+            "/internal/sync"
+        )
+
+        assert response.status_code == 503
+
+        assert response.get_json() == {
+            "error": "replication_failed",
+            "message": "Order backup is unavailable.",
+        }
+
+        assert repository.get_orders_snapshot() == ORDERS

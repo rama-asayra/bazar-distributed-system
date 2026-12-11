@@ -30,3 +30,7 @@ REPLICA_ROLE = os.environ.get(
 PEER_URL = os.environ.get(
     "PEER_URL", ""
 )
+
+REPLICATION_TIMEOUT = float(
+    os.environ.get("REPLICATION_TIMEOUT", "3")
+)
