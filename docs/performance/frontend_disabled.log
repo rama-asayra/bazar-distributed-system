@@ -1,0 +1,280 @@
+﻿bazar-frontend  | 2026-12-11 20:42:57,275 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,280 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,285 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,289 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,294 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,297 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,315 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,318 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,352 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,356 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,381 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,385 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,401 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,405 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,409 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,413 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,433 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,436 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,440 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,444 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,448 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,451 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,464 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,467 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,472 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,475 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,496 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,499 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,529 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,532 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,537 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,540 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,560 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,564 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,568 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,572 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,576 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,579 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,592 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,595 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,624 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,628 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,633 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,636 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,641 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,644 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,679 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,682 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,694 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,698 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,726 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,730 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,735 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,738 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,743 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,746 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,750 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,753 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,757 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,761 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,773 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,777 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,805 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,809 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,821 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,825 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,829 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,832 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,836 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,840 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,853 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,857 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,862 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,867 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,889 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,892 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,897 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,901 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,906 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,909 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,914 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,917 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,938 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,942 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,953 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,958 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,986 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:57,989 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:57,993 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:57,997 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:57] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,001 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,005 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,022 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,026 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,031 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,035 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,041 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,045 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,050 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,054 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,059 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,062 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,066 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,070 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,074 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,078 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,082 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,085 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,089 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,093 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,097 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,101 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,105 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,109 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,134 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,138 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,150 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,153 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,157 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,161 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,165 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,169 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,173 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,176 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,197 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,201 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,206 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,209 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,229 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,232 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,260 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,264 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,293 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,297 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,301 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,305 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,310 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,313 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,340 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,344 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,348 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,352 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,357 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,361 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,365 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,368 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,373 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,376 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,380 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,384 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,406 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,409 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,422 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,426 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,432 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,436 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,442 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,447 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,452 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,459 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,475 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,479 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,506 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,510 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,515 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,519 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,523 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,527 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,531 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,534 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,538 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,542 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,546 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,549 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,553 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,557 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,584 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,588 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,592 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,596 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,615 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,619 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,631 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,635 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,639 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,643 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,647 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,651 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,655 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,658 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,663 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,666 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,678 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,682 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,710 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,714 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,720 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,723 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,742 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,746 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/1 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,763 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,767 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,790 - INFO - Purchase request routed to http://order-1:5002
+bazar-frontend  | 2026-12-11 20:42:58,823 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:58,827 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,831 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,853 - INFO - Purchase request routed to http://order-2:5002
+bazar-frontend  | 2026-12-11 20:42:58,888 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:58,917 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:58,921 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,926 - INFO - Purchase request routed to http://order-1:5002
+bazar-frontend  | 2026-12-11 20:42:58,956 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:58,968 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:58,972 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:58] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:58,984 - INFO - Purchase request routed to http://order-2:5002
+bazar-frontend  | 2026-12-11 20:42:59,018 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,023 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:59,026 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,048 - INFO - Purchase request routed to http://order-1:5002
+bazar-frontend  | 2026-12-11 20:42:59,079 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,084 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:59,089 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,093 - INFO - Purchase request routed to http://order-2:5002
+bazar-frontend  | 2026-12-11 20:42:59,128 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,133 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:59,136 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,160 - INFO - Purchase request routed to http://order-1:5002
+bazar-frontend  | 2026-12-11 20:42:59,190 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,195 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:59,198 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,202 - INFO - Purchase request routed to http://order-2:5002
+bazar-frontend  | 2026-12-11 20:42:59,237 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,242 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:59,245 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,249 - INFO - Purchase request routed to http://order-1:5002
+bazar-frontend  | 2026-12-11 20:42:59,279 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,283 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:59,287 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,291 - INFO - Purchase request routed to http://order-2:5002
+bazar-frontend  | 2026-12-11 20:42:59,325 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,329 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:59,333 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,337 - INFO - Purchase request routed to http://order-1:5002
+bazar-frontend  | 2026-12-11 20:42:59,380 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,386 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:59,390 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,397 - INFO - Purchase request routed to http://order-2:5002
+bazar-frontend  | 2026-12-11 20:42:59,432 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,437 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:59,440 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,444 - INFO - Purchase request routed to http://order-1:5002
+bazar-frontend  | 2026-12-11 20:42:59,476 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,497 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:59,500 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,505 - INFO - Purchase request routed to http://order-2:5002
+bazar-frontend  | 2026-12-11 20:42:59,540 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,545 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:59,548 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,559 - INFO - Purchase request routed to http://order-1:5002
+bazar-frontend  | 2026-12-11 20:42:59,591 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,596 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:59,599 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,604 - INFO - Purchase request routed to http://order-2:5002
+bazar-frontend  | 2026-12-11 20:42:59,637 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,642 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:59,645 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,649 - INFO - Purchase request routed to http://order-1:5002
+bazar-frontend  | 2026-12-11 20:42:59,680 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,684 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:59,688 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,692 - INFO - Purchase request routed to http://order-2:5002
+bazar-frontend  | 2026-12-11 20:42:59,725 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,729 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:42:59,732 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,750 - INFO - Purchase request routed to http://order-1:5002
+bazar-frontend  | 2026-12-11 20:42:59,782 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:42:59,787 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:42:59,790 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "GET /info/6 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:42:59,794 - INFO - Purchase request routed to http://order-2:5002
+bazar-frontend  | 2026-12-11 20:42:59,827 - INFO - 172.19.0.1 - - [11/Dec/2026 20:42:59] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -

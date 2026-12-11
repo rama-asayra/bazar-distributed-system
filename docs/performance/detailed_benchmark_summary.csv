@@ -1,0 +1,5 @@
+cache_mode,operation,requests,average_ms,minimum_ms,maximum_ms,median_ms,standard_deviation_ms,cache_hits,cache_misses,hit_ratio_percent
+enabled,lookup,100,10.5448,4.3358,30.5116,6.0007,7.2034,99,1,99.0
+enabled,purchase,20,53.1745,43.2773,74.0713,49.7661,9.624,N/A,N/A,N/A
+disabled,lookup,100,14.827,7.2047,38.0472,8.8826,9.2345,0,N/A,N/A
+disabled,purchase,20,42.8154,33.8549,57.1684,39.4545,7.5812,N/A,N/A,N/A

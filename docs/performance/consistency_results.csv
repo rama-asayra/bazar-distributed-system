@@ -1,0 +1,14 @@
+operation,status_code,cache_status,latency_ms
+initial_lookup,200,MISS,24.0687
+cached_lookup,200,HIT,4.9123
+price_update_with_invalidation,200,N/A,24.3187
+lookup_after_price_update,200,MISS,8.2836
+price_cache_hit,200,HIT,5.0306
+stock_before_update,200,HIT,4.3767
+stock_update_with_invalidation,200,N/A,28.9711
+lookup_after_stock_update,200,MISS,7.7165
+stock_cache_hit,200,HIT,4.1942
+stock_before_purchase,200,HIT,5.7546
+purchase_with_invalidation,201,N/A,43.4867
+lookup_after_purchase,200,MISS,25.1585
+purchase_cache_hit,200,HIT,5.1989

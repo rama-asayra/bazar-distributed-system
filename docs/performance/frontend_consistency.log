@@ -1,0 +1,38 @@
+﻿bazar-frontend  | 2026-12-11 20:45:22,167 - INFO - CACHE MISS: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,168 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:45:22,173 - INFO - 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,178 - INFO - CACHE HIT: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,178 - INFO - 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,187 - INFO - CACHE INVALIDATED: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,187 - INFO - 172.19.0.3 - - [11/Dec/2026 20:45:22] "POST /internal/cache/invalidate HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,201 - INFO - CACHE RELEASED: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,202 - INFO - 172.19.0.3 - - [11/Dec/2026 20:45:22] "POST /internal/cache/release HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,207 - INFO - CACHE MISS: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,207 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:45:22,211 - INFO - 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,256 - INFO - CACHE HIT: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,256 - INFO - 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,261 - INFO - CACHE HIT: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,261 - INFO - 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,272 - INFO - CACHE INVALIDATED: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,272 - INFO - 172.19.0.3 - - [11/Dec/2026 20:45:22] "POST /internal/cache/invalidate HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,288 - INFO - CACHE RELEASED: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,288 - INFO - 172.19.0.3 - - [11/Dec/2026 20:45:22] "POST /internal/cache/release HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,295 - INFO - CACHE MISS: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,295 - INFO - Catalog lookup routed to http://catalog-1:5001
+bazar-frontend  | 2026-12-11 20:45:22,298 - INFO - 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,313 - INFO - CACHE HIT: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,314 - INFO - 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,319 - INFO - CACHE HIT: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,319 - INFO - 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,324 - INFO - Purchase request routed to http://order-1:5002
+bazar-frontend  | 2026-12-11 20:45:22,334 - INFO - CACHE INVALIDATED: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,334 - INFO - 172.19.0.3 - - [11/Dec/2026 20:45:22] "POST /internal/cache/invalidate HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,348 - INFO - CACHE RELEASED: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,349 - INFO - 172.19.0.3 - - [11/Dec/2026 20:45:22] "POST /internal/cache/release HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,363 - INFO - 172.19.0.1 - - [11/Dec/2026 20:45:22] "[35m[1mPOST /purchase/5 HTTP/1.1[0m" 201 -
+bazar-frontend  | 2026-12-11 20:45:22,384 - INFO - CACHE MISS: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,384 - INFO - Catalog lookup routed to http://catalog-2:5001
+bazar-frontend  | 2026-12-11 20:45:22,388 - INFO - 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-frontend  | 2026-12-11 20:45:22,403 - INFO - CACHE HIT: Book 5
+bazar-frontend  | 2026-12-11 20:45:22,404 - INFO - 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
