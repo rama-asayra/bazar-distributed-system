@@ -157,6 +157,51 @@ class CatalogRepository:
 
         return [Book.from_row(row) for row in rows]
 
+    def get_all_books(self):
+        """Return all books for replica synchronization."""
+
+        with closing(self._connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT id, title, topic, quantity, price
+                FROM books
+                ORDER BY id
+                """
+            ).fetchall()
+
+        return [dict(row) for row in rows]
+
+    def replace_all_books(self, books):
+        """Replace the local catalog with a primary snapshot."""
+
+        records = [
+            (
+                book["id"],
+                book["title"],
+                book["topic"],
+                book["quantity"],
+                book["price"],
+            )
+            for book in books
+        ]
+
+        with closing(self._connect()) as connection, connection:
+            connection.execute("DELETE FROM books")
+
+            connection.executemany(
+                """
+                INSERT INTO books (
+                    id,
+                    title,
+                    topic,
+                    quantity,
+                    price
+                )
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                records,
+            )
+
     # Updates
 
     def update_price(self, item_id, new_price):
