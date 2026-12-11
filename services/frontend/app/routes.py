@@ -7,7 +7,6 @@ to the Catalog and Order microservices.
 from flask import Blueprint, jsonify, current_app
 from app.clients import catalog_client, order_client
 
-
 frontend_bp = Blueprint("frontend", __name__)
 
 
@@ -26,27 +25,38 @@ def search_books(topic):
         return jsonify({"error": str(exc)}), 503
 
 
-@frontend_bp.route("/info/<int:item_id>", methods=["GET"])
+@frontend_bp.route(
+    "/info/<int:item_id>",
+    methods=["GET"],
+)
 def get_book(item_id):
-    """Retrieve book information using the in-memory cache."""
+    """Retrieve consistent book information."""
 
     cache_enabled = current_app.config["CACHE_ENABLED"]
     cache = current_app.extensions["book_cache"]
 
+    blocked, cached_book, version = (
+        cache.begin_lookup(item_id)
+    )
+
+    if blocked:
+        return jsonify({
+            "error": "book_update_in_progress"
+        }), 503
+
+    if cache_enabled and cached_book is not None:
+
+        current_app.logger.info(
+            "CACHE HIT: Book %d",
+            item_id,
+        )
+
+        response = jsonify(cached_book)
+        response.headers["X-Cache"] = "HIT"
+
+        return response, 200
+
     if cache_enabled:
-        cached_book = cache.get(item_id)
-
-        if cached_book is not None:
-            current_app.logger.info(
-                "CACHE HIT: Book %d",
-                item_id,
-            )
-
-            response = jsonify(cached_book)
-            response.headers["X-Cache"] = "HIT"
-
-            return response, 200
-
         current_app.logger.info(
             "CACHE MISS: Book %d",
             item_id,
@@ -55,13 +65,22 @@ def get_book(item_id):
     try:
         book = catalog_client.get_book(item_id)
 
-        if cache_enabled:
-            cache.put(item_id, book)
+        accepted = cache.finish_lookup(
+            item_id,
+            book,
+            version,
+            store=cache_enabled,
+        )
 
-            current_app.logger.info(
-                "Book %d stored in cache",
+        if not accepted:
+            current_app.logger.warning(
+                "Lookup invalidated during request: Book %d",
                 item_id,
             )
+
+            return jsonify({
+                "error": "book_update_in_progress"
+            }), 503
 
         response = jsonify(book)
 
@@ -72,11 +91,14 @@ def get_book(item_id):
         return response, 200
 
     except catalog_client.BookNotFound as exc:
-        return jsonify({"error": str(exc)}), 404
+        return jsonify({
+            "error": str(exc)
+        }), 404
 
     except catalog_client.CatalogUnavailable as exc:
-        return jsonify({"error": str(exc)}), 503
-
+        return jsonify({
+            "error": str(exc)
+        }), 503
 
 @frontend_bp.route("/purchase/<int:item_id>", methods=["POST"])
 def purchase_book(item_id):

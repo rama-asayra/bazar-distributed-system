@@ -7,10 +7,10 @@ from flask import Flask
 from app import config
 from app.cache import BookCache
 from app.routes import frontend_bp
+from app.invalidation import invalidation_bp
 
 
 def create_app(test_config=None):
-    """Create and configure the Frontend Flask application."""
 
     app = Flask(__name__)
 
@@ -24,11 +24,10 @@ def create_app(test_config=None):
         format="%(asctime)s - %(levelname)s - %(message)s",
     )
 
-    # Initialize the in-memory cache.
     app.extensions["book_cache"] = BookCache()
 
-    # Register Frontend REST API routes.
     app.register_blueprint(frontend_bp)
+    app.register_blueprint(invalidation_bp)
 
     app.logger.info(
         "Frontend service initialized successfully"
