@@ -47,3 +47,49 @@ def get_all_orders() -> list[Order]:
         Order(id=r["id"], item_id=r["item_id"], title=r["title"], created_at=r["created_at"])
         for r in rows
     ]
+
+def get_orders_snapshot() -> list[dict]:
+    """Export all orders for replica synchronization."""
+
+    with closing(_connect()) as conn:
+
+        rows = conn.execute(
+            """
+            SELECT id, item_id, title, created_at
+            FROM orders
+            ORDER BY id
+            """
+        ).fetchall()
+
+    return [dict(row) for row in rows]
+
+
+def replace_all_orders(orders: list[dict]) -> None:
+    """Atomically replace orders with a primary snapshot."""
+
+    values = [
+        (
+            order["id"],
+            order["item_id"],
+            order["title"],
+            order["created_at"],
+        )
+        for order in orders
+    ]
+
+    with closing(_connect()) as conn, conn:
+
+        conn.execute("DELETE FROM orders")
+
+        conn.executemany(
+            """
+            INSERT INTO orders (
+                id,
+                item_id,
+                title,
+                created_at
+            )
+            VALUES (?, ?, ?, ?)
+            """,
+            values,
+        )

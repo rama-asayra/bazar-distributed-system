@@ -13,6 +13,7 @@ from flask import Flask
 from .config import Config
 from .repository import CatalogRepository
 from .routes import catalog_bp
+from .replication import replication_bp
 
 
 def configure_logging(level):
@@ -51,6 +52,7 @@ def create_app(test_config=None):
 
     # Register all Catalog REST API endpoints.
     app.register_blueprint(catalog_bp)
+    app.register_blueprint(replication_bp)
 
     logging.getLogger("catalog").info(
         "Catalog service ready (database: %s)",

@@ -9,12 +9,62 @@ import logging
 
 from flask import Blueprint, current_app, jsonify, request
 from .repository import InsufficientStock
+from .write_client import (
+    WriteForwardingError,
+    forward_write,
+)
+from .write_coordinator import coordinated_write
 
 # Catalog Blueprint
 
 catalog_bp = Blueprint("catalog", __name__)
 
 logger = logging.getLogger("catalog")
+
+def forward_if_backup():
+    """Forward write requests when this replica is a backup."""
+
+    if current_app.config["REPLICA_ROLE"] != "backup":
+        return None
+
+    primary_url = current_app.config["PEER_URL"]
+
+    timeout = current_app.config[
+    "WRITE_FORWARD_TIMEOUT"
+    ]
+
+    data = request.get_json(silent=True)
+
+    logger.info(
+        "Forwarding write request to primary: %s",
+        request.path,
+    )
+
+    try:
+        result, status_code = forward_write(
+            primary_url,
+            request.path,
+            data,
+            timeout,
+        )
+
+    except WriteForwardingError as exc:
+        logger.error(
+            "Write forwarding failed: %s",
+            exc,
+        )
+
+        return jsonify({
+            "error": "write_forwarding_failed",
+            "message": str(exc),
+        }), 503
+
+    logger.info(
+        "Primary returned HTTP %d",
+        status_code,
+    )
+
+    return jsonify(result), status_code
 
 
 # Search API
@@ -71,10 +121,18 @@ def get_book_info(item_id):
 # Price Update API
 
 @catalog_bp.put("/update/price/<int:item_id>")
+@coordinated_write
 def update_book_price(item_id):
-    """Update the price of a specific catalog book.
-    """
-    repository = current_app.extensions["catalog_repository"]
+    """Update the price of a specific catalog book."""
+
+    forwarded = forward_if_backup()
+
+    if forwarded is not None:
+        return forwarded
+
+    repository = current_app.extensions[
+        "catalog_repository"
+    ]
 
     logger.info("Price update request received for item ID: %d", item_id)
 
@@ -141,10 +199,18 @@ def update_book_price(item_id):
 # Stock Increase API
 
 @catalog_bp.put("/update/stock/increase/<int:item_id>")
+@coordinated_write
 def increase_book_stock(item_id):
-    """Increase the available stock of a specific catalog book.
-    """
-    repository = current_app.extensions["catalog_repository"]
+    """Increase the available stock of a specific catalog book."""
+
+    forwarded = forward_if_backup()
+
+    if forwarded is not None:
+        return forwarded
+
+    repository = current_app.extensions[
+        "catalog_repository"
+    ]
 
     logger.info("Stock increase request received for item ID: %d", item_id)
 
@@ -211,10 +277,18 @@ def increase_book_stock(item_id):
 # Stock Decrease API
 
 @catalog_bp.put("/update/stock/decrease/<int:item_id>")
+@coordinated_write
 def decrease_book_stock(item_id):
-    """Decrease the available stock of a specific catalog book.
-    """
-    repository = current_app.extensions["catalog_repository"]
+    """Decrease the available stock of a specific catalog book."""
+
+    forwarded = forward_if_backup()
+
+    if forwarded is not None:
+        return forwarded
+
+    repository = current_app.extensions[
+        "catalog_repository"
+    ]
 
     logger.info("Stock decrease request received for item ID: %d", item_id)
 
