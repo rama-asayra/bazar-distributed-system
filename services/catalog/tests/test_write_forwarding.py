@@ -18,6 +18,7 @@ def primary_app(tmp_path):
         "REPLICA_ROLE": "primary",
         "PEER_URL": "http://catalog-2:5001",
         "REPLICATION_TIMEOUT": 3,
+        "WRITE_FORWARD_TIMEOUT": 3,
     })
 
 
@@ -31,6 +32,7 @@ def backup_app(tmp_path):
         "REPLICA_ROLE": "backup",
         "PEER_URL": "http://catalog-1:5001",
         "REPLICATION_TIMEOUT": 3,
+        "WRITE_FORWARD_TIMEOUT": 3,
     })
 
 

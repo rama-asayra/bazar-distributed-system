@@ -13,6 +13,7 @@ from .write_client import (
     WriteForwardingError,
     forward_write,
 )
+from .write_coordinator import coordinated_write
 
 # Catalog Blueprint
 
@@ -29,7 +30,7 @@ def forward_if_backup():
     primary_url = current_app.config["PEER_URL"]
 
     timeout = current_app.config[
-        "REPLICATION_TIMEOUT"
+    "WRITE_FORWARD_TIMEOUT"
     ]
 
     data = request.get_json(silent=True)
@@ -120,6 +121,7 @@ def get_book_info(item_id):
 # Price Update API
 
 @catalog_bp.put("/update/price/<int:item_id>")
+@coordinated_write
 def update_book_price(item_id):
     """Update the price of a specific catalog book."""
 
@@ -197,6 +199,7 @@ def update_book_price(item_id):
 # Stock Increase API
 
 @catalog_bp.put("/update/stock/increase/<int:item_id>")
+@coordinated_write
 def increase_book_stock(item_id):
     """Increase the available stock of a specific catalog book."""
 
@@ -274,6 +277,7 @@ def increase_book_stock(item_id):
 # Stock Decrease API
 
 @catalog_bp.put("/update/stock/decrease/<int:item_id>")
+@coordinated_write
 def decrease_book_stock(item_id):
     """Decrease the available stock of a specific catalog book."""
 

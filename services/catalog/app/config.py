@@ -29,3 +29,13 @@ class Config:
     REPLICATION_TIMEOUT = float(
         os.environ.get("REPLICATION_TIMEOUT", "3")
     )
+
+    WRITE_FORWARD_TIMEOUT = float(
+        os.environ.get("WRITE_FORWARD_TIMEOUT", "15")
+    )
+
+    SYNCHRONOUS_REPLICATION = (
+        os.environ.get(
+        "SYNCHRONOUS_REPLICATION", "false"
+        ).strip().lower() == "true"
+    )

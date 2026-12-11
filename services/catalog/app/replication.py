@@ -9,7 +9,7 @@ from .replication_client import (
     ReplicationError,
     send_snapshot,
 )
-
+from .write_coordinator import write_lock
 
 replication_bp = Blueprint("replication", __name__)
 
@@ -104,48 +104,59 @@ def synchronize_backup():
             "error": "not_primary"
         }), 403
 
-    repository = current_app.extensions[
-        "catalog_repository"
-    ]
+    with write_lock:
 
-    books = repository.get_all_books()
+        repository = current_app.extensions[
+            "catalog_repository"
+        ]
 
-    peer_url = current_app.config["PEER_URL"]
+        books = repository.get_all_books()
 
-    timeout = current_app.config[
-        "REPLICATION_TIMEOUT"
-    ]
+        peer_url = current_app.config["PEER_URL"]
 
-    logger.info(
-        "Synchronizing backup replica: %s",
-        peer_url,
-    )
+        timeout = current_app.config[
+            "REPLICATION_TIMEOUT"
+        ]
 
-    try:
-        result = send_snapshot(
+        logger.info(
+            "Synchronizing backup replica: %s",
             peer_url,
-            books,
-            timeout,
         )
 
-    except ReplicationError as exc:
-        logger.error(
-            "Synchronization failed: %s",
-            exc,
+        try:
+            result = send_snapshot(
+                peer_url,
+                books,
+                timeout,
+            )
+
+        except ReplicationError as exc:
+
+            current_app.extensions[
+                "replication_failed"
+            ] = True
+
+            logger.error(
+                "Synchronization failed: %s",
+                exc,
+            )
+
+            return jsonify({
+                "error": "replication_failed",
+                "message": str(exc),
+            }), 503
+
+        current_app.extensions[
+            "replication_failed"
+        ] = False
+
+        logger.info(
+            "Backup acknowledged synchronization: %d books",
+            result["book_count"],
         )
 
         return jsonify({
-            "error": "replication_failed",
-            "message": str(exc),
-        }), 503
-
-    logger.info(
-        "Backup acknowledged synchronization: %d books",
-        result["book_count"],
-    )
-
-    return jsonify({
-        "status": "synchronized",
-        "book_count": result["book_count"],
-        "peer": peer_url,
-    }), 200
+            "status": "synchronized",
+            "book_count": result["book_count"],
+            "peer": peer_url,
+        }), 200
