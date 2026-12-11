@@ -3,6 +3,10 @@
 
 import os
 
+CACHE_ENABLED = os.getenv(
+    "CACHE_ENABLED", "true"
+).strip().lower() == "true"
+
 # Backend service URLs.
 CATALOG_URL = os.getenv(
     "CATALOG_URL",
