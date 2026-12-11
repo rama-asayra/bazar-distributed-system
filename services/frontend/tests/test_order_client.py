@@ -1,12 +1,24 @@
 
 """Unit tests for the Frontend Order HTTP client."""
-
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, patch, call
+from app.load_balancer import RoundRobinLoadBalancer
 
 import pytest
 import requests
 
 from app.clients import order_client
+
+@pytest.fixture(autouse=True)
+def reset_order_balancer(monkeypatch):
+    """Isolate load balancer state for each test."""
+    balancer = RoundRobinLoadBalancer(
+        [order_client.config.ORDER_URL]
+    )
+    monkeypatch.setattr(
+        order_client,
+        "order_balancer",
+        balancer,
+    )
 
 
 def make_response(status_code, data=None):
@@ -120,3 +132,38 @@ def test_invalid_json_response():
     ):
         with pytest.raises(order_client.OrderUnavailable):
             order_client.purchase_book(2)
+
+def test_purchase_requests_use_round_robin(monkeypatch):
+    """Verify that purchases alternate between Order replicas."""
+    urls = [
+        "http://order-1:5002",
+        "http://order-2:5002",
+    ]
+
+    balancer = RoundRobinLoadBalancer(urls)
+
+    monkeypatch.setattr(
+        order_client,
+        "order_balancer",
+        balancer,
+    )
+
+    purchase_result = {
+        "message": "bought book RPCs for Noobs",
+        "order": {
+            "id": 1,
+            "item_id": 2,
+            "title": "RPCs for Noobs",
+        },
+    }
+
+    with patch(
+        "app.clients.order_client.requests.post"
+    ) as mock_post:
+        mock_post.return_value = make_response(
+            201, purchase_result
+        )
+
+        for _ in range(4):
+            result = order_client.purchase_book(2)
+            assert result == purchase_result

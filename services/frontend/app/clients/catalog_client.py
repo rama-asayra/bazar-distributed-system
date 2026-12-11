@@ -1,9 +1,17 @@
+"""HTTP client for communicating with Catalog replicas."""
 
-"""HTTP client for communicating with the Catalog service."""
-
+import logging
 import requests
 
 from app import config
+from app.load_balancer import RoundRobinLoadBalancer
+
+
+logger = logging.getLogger(__name__)
+
+catalog_balancer = RoundRobinLoadBalancer(
+    config.CATALOG_URLS
+)
 
 
 class CatalogClientError(Exception):
@@ -31,6 +39,7 @@ def _handle_response(response):
 
     try:
         return response.json()
+
     except ValueError as exc:
         raise CatalogUnavailable(
             "Invalid JSON response from Catalog"
@@ -38,13 +47,20 @@ def _handle_response(response):
 
 
 def search_books(topic):
-    """Search for books by topic using the Catalog API."""
+    """Search for books using a selected Catalog replica."""
+
+    replica_url = catalog_balancer.next_url()
+
+    logger.info(
+        "Catalog search routed to %s", replica_url
+    )
 
     try:
         response = requests.get(
-            f"{config.CATALOG_URL}/search/{topic}",
+            f"{replica_url}/search/{topic}",
             timeout=config.REQUEST_TIMEOUT,
         )
+
     except requests.RequestException as exc:
         raise CatalogUnavailable(
             "Catalog service is unavailable"
@@ -54,13 +70,20 @@ def search_books(topic):
 
 
 def get_book(item_id):
-    """Retrieve information about a book by its ID."""
+    """Retrieve book information from a selected Catalog replica."""
+
+    replica_url = catalog_balancer.next_url()
+
+    logger.info(
+        "Catalog lookup routed to %s", replica_url
+    )
 
     try:
         response = requests.get(
-            f"{config.CATALOG_URL}/info/{item_id}",
+            f"{replica_url}/info/{item_id}",
             timeout=config.REQUEST_TIMEOUT,
         )
+
     except requests.RequestException as exc:
         raise CatalogUnavailable(
             "Catalog service is unavailable"
