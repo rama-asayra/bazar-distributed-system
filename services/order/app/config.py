@@ -34,3 +34,7 @@ PEER_URL = os.environ.get(
 REPLICATION_TIMEOUT = float(
     os.environ.get("REPLICATION_TIMEOUT", "3")
 )
+
+PURCHASE_FORWARD_TIMEOUT = float(
+    os.environ.get("PURCHASE_FORWARD_TIMEOUT", "15")
+)
