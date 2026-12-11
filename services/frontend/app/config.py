@@ -14,6 +14,24 @@ ORDER_URL = os.getenv(
     "http://localhost:5002"
 )
 
+CATALOG_URLS = [
+    url.strip()
+    for url in os.getenv(
+        "CATALOG_URLS",
+        CATALOG_URL
+    ).split(",")
+    if url.strip()
+]
+
+ORDER_URLS = [
+    url.strip()
+    for url in os.getenv(
+        "ORDER_URLS",
+        ORDER_URL
+    ).split(",")
+    if url.strip()
+]
+
 # Frontend server port.
 PORT = int(os.getenv("FRONTEND_PORT", "5000"))
 
