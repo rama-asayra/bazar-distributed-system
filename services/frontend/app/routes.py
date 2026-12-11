@@ -1,12 +1,10 @@
-
 """REST API routes for the Frontend service.
 
 The Frontend acts as an API gateway, forwarding user requests
 to the Catalog and Order microservices.
 """
 
-from flask import Blueprint, jsonify
-
+from flask import Blueprint, jsonify, current_app
 from app.clients import catalog_client, order_client
 
 
@@ -30,11 +28,48 @@ def search_books(topic):
 
 @frontend_bp.route("/info/<int:item_id>", methods=["GET"])
 def get_book(item_id):
-    """Retrieve book information from the Catalog service."""
+    """Retrieve book information using the in-memory cache."""
+
+    cache_enabled = current_app.config["CACHE_ENABLED"]
+    cache = current_app.extensions["book_cache"]
+
+    if cache_enabled:
+        cached_book = cache.get(item_id)
+
+        if cached_book is not None:
+            current_app.logger.info(
+                "CACHE HIT: Book %d",
+                item_id,
+            )
+
+            response = jsonify(cached_book)
+            response.headers["X-Cache"] = "HIT"
+
+            return response, 200
+
+        current_app.logger.info(
+            "CACHE MISS: Book %d",
+            item_id,
+        )
 
     try:
         book = catalog_client.get_book(item_id)
-        return jsonify(book), 200
+
+        if cache_enabled:
+            cache.put(item_id, book)
+
+            current_app.logger.info(
+                "Book %d stored in cache",
+                item_id,
+            )
+
+        response = jsonify(book)
+
+        response.headers["X-Cache"] = (
+            "MISS" if cache_enabled else "DISABLED"
+        )
+
+        return response, 200
 
     except catalog_client.BookNotFound as exc:
         return jsonify({"error": str(exc)}), 404
@@ -65,4 +100,7 @@ def purchase_book(item_id):
 def health():
     """Return the Frontend service health status."""
 
-    return jsonify({"status": "ok", "service": "frontend"}), 200
+    return jsonify({
+        "status": "ok",
+        "service": "frontend",
+    }), 200
