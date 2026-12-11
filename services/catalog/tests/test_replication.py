@@ -3,6 +3,9 @@
 import pytest
 
 from app import create_app
+from unittest.mock import patch
+
+from app.replication_client import ReplicationError
 
 
 @pytest.fixture
@@ -164,3 +167,83 @@ def test_repeated_snapshot_is_safe(
 
     assert len(repository.get_all_books()) == 7
     assert repository.get_all_books() == snapshot["books"]
+
+def test_primary_synchronizes_backup(primary_app):
+    primary_app.config["PEER_URL"] = (
+        "http://catalog-2:5001"
+    )
+
+    repository = primary_app.extensions[
+        "catalog_repository"
+    ]
+
+    books = repository.get_all_books()
+
+    with patch(
+        "app.replication.send_snapshot"
+    ) as mock_send:
+
+        mock_send.return_value = {
+            "status": "synchronized",
+            "book_count": 7,
+        }
+
+        client = primary_app.test_client()
+
+        response = client.post("/internal/sync")
+
+        assert response.status_code == 200
+
+        assert response.get_json() == {
+            "status": "synchronized",
+            "book_count": 7,
+            "peer": "http://catalog-2:5001",
+        }
+
+        mock_send.assert_called_once_with(
+            primary_app.config["PEER_URL"],
+            books,
+            primary_app.config["REPLICATION_TIMEOUT"],
+        )
+
+
+def test_backup_cannot_initiate_sync(backup_app):
+    client = backup_app.test_client()
+
+    response = client.post("/internal/sync")
+
+    assert response.status_code == 403
+
+    assert response.get_json()["error"] == (
+        "not_primary"
+    )
+
+
+def test_sync_failure_returns_503(primary_app):
+    primary_app.config["PEER_URL"] = (
+        "http://catalog-2:5001"
+    )
+
+    repository = primary_app.extensions[
+        "catalog_repository"
+    ]
+
+    original_books = repository.get_all_books()
+
+    with patch(
+        "app.replication.send_snapshot",
+        side_effect=ReplicationError(
+            "Backup replica is unavailable"
+        ),
+    ):
+        client = primary_app.test_client()
+
+        response = client.post("/internal/sync")
+
+        assert response.status_code == 503
+
+        assert response.get_json()["error"] == (
+            "replication_failed"
+        )
+
+    assert repository.get_all_books() == original_books

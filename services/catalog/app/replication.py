@@ -5,6 +5,11 @@ import sqlite3
 
 from flask import Blueprint, current_app, jsonify, request
 
+from .replication_client import (
+    ReplicationError,
+    send_snapshot,
+)
+
 
 replication_bp = Blueprint("replication", __name__)
 
@@ -62,7 +67,12 @@ def apply_snapshot():
     try:
         repository.replace_all_books(data["books"])
 
-    except (KeyError, TypeError, ValueError, sqlite3.IntegrityError):
+    except (
+        KeyError,
+        TypeError,
+        ValueError,
+        sqlite3.IntegrityError,
+    ):
         return jsonify({
             "error": "invalid_snapshot"
         }), 400
@@ -82,4 +92,60 @@ def apply_snapshot():
     return jsonify({
         "status": "synchronized",
         "book_count": len(data["books"]),
+    }), 200
+
+
+@replication_bp.post("/internal/sync")
+def synchronize_backup():
+    """Synchronize the backup with the primary catalog."""
+
+    if current_app.config["REPLICA_ROLE"] != "primary":
+        return jsonify({
+            "error": "not_primary"
+        }), 403
+
+    repository = current_app.extensions[
+        "catalog_repository"
+    ]
+
+    books = repository.get_all_books()
+
+    peer_url = current_app.config["PEER_URL"]
+
+    timeout = current_app.config[
+        "REPLICATION_TIMEOUT"
+    ]
+
+    logger.info(
+        "Synchronizing backup replica: %s",
+        peer_url,
+    )
+
+    try:
+        result = send_snapshot(
+            peer_url,
+            books,
+            timeout,
+        )
+
+    except ReplicationError as exc:
+        logger.error(
+            "Synchronization failed: %s",
+            exc,
+        )
+
+        return jsonify({
+            "error": "replication_failed",
+            "message": str(exc),
+        }), 503
+
+    logger.info(
+        "Backup acknowledged synchronization: %d books",
+        result["book_count"],
+    )
+
+    return jsonify({
+        "status": "synchronized",
+        "book_count": result["book_count"],
+        "peer": peer_url,
     }), 200

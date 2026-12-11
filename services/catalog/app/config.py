@@ -1,4 +1,4 @@
-"""Catalog service configuration with environment-based overrides."""
+"""Catalog service configuration."""
 
 import os
 
@@ -12,13 +12,20 @@ class Config:
 
     LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
 
-    # Replica configuration
-    REPLICA_ID = os.environ.get("REPLICA_ID", "catalog-1")
+    REPLICA_ID = os.environ.get(
+        "REPLICA_ID", "catalog-1"
+    )
 
-    REPLICA_ROLE = os.environ.get("REPLICA_ROLE", "primary")
+    REPLICA_ROLE = os.environ.get(
+        "REPLICA_ROLE", "primary"
+    )
 
     PEER_URL = os.environ.get("PEER_URL", "")
 
     FRONTEND_URL = os.environ.get(
         "FRONTEND_URL", "http://frontend:5000"
+    )
+
+    REPLICATION_TIMEOUT = float(
+        os.environ.get("REPLICATION_TIMEOUT", "3")
     )
