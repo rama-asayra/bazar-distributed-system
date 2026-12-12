@@ -765,3 +765,11 @@ performance and consistency trade-offs.
 Automated tests, integration experiments, performance
 measurements and detailed documentation provide evidence
 of the implemented functionality and its known limitations.
+
+## Final PDF Reports
+
+| Document | Description |
+|---|---|
+| [Lab 1 - Final Sample Output](docs/Bazar_Lab1_Final_Sample_Output_Verified.pdf) | Original REST architecture, all 11 APIs, error handling, concurrency, and 100 automated tests. |
+| [Lab 2 - Final Design Document](docs/Bazar_Lab2_Final_Design_Document.pdf) | Replication, synchronization, caching, deployment, performance results, and design trade-offs. |
+| [Lab 2 - Final Sample Output](docs/Bazar_Lab2_Final_Sample_Output.pdf) | Actual execution screenshots and verification evidence for the replicated and cached system. |
