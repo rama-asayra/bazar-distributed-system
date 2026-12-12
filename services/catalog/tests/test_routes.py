@@ -39,10 +39,12 @@ def client(app):
 # Search API tests
 
 def test_search_returns_matching_books(client):
-    """Verify that searching a valid topic returns the expected books."""
+    """Verify that searching a valid topic returns matching books."""
+
     response = client.get("/search/distributed%20systems")
 
     assert response.status_code == 200
+
     assert response.get_json() == [
         {
             "id": 1,
@@ -52,15 +54,20 @@ def test_search_returns_matching_books(client):
             "id": 2,
             "title": "RPCs for Noobs",
         },
+        {
+            "id": 5,
+            "title": "How to finish Project 3 on time",
+        },
     ]
 
 
 def test_search_is_case_insensitive(client):
-    """Verify that topic searches are case-insensitive through the REST API."""
+    """Verify that topic searches are case-insensitive."""
+
     response = client.get("/search/DISTRIBUTED%20SYSTEMS")
 
     assert response.status_code == 200
-    assert [book["id"] for book in response.get_json()] == [1, 2]
+    assert [book["id"] for book in response.get_json()] == [1, 2, 5]
 
 
 def test_search_returns_empty_array_for_unknown_topic(client):
@@ -371,3 +378,30 @@ def test_decrease_stock_rejects_insufficient_stock_without_changing_quantity(cli
 
     assert info_response.status_code == 200
     assert info_response.get_json()["quantity"] == 5
+
+def test_info_returns_lab2_books(client):
+    """Verify that all new Lab 2 books are accessible through the API."""
+
+    expected_books = {
+        5: {
+            "title": "How to finish Project 3 on time",
+            "quantity": 10,
+            "price": 45.0,
+        },
+        6: {
+            "title": "Why theory classes are so hard.",
+            "quantity": 8,
+            "price": 35.0,
+        },
+        7: {
+            "title": "Spring in the Pioneer Valley",
+            "quantity": 12,
+            "price": 25.0,
+        },
+    }
+
+    for item_id, expected_data in expected_books.items():
+        response = client.get(f"/info/{item_id}")
+
+        assert response.status_code == 200
+        assert response.get_json() == expected_data

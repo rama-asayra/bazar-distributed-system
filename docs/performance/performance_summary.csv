@@ -1,0 +1,3 @@
+operation,without_cache_ms,with_cache_ms,improvement_percent
+lookup,14.827039,10.544793,28.881329576323356
+purchase,42.815365,53.174465,-24.19481884599138

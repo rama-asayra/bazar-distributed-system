@@ -1,19 +1,3 @@
-"""Persistence layer for the Catalog service.
-
-This module contains all SQLite database operations used by the Catalog
-service. Each repository operation uses its own short-lived database
-connection, avoiding shared connection state across concurrent requests.
-
-Concurrency
------------
-Stock changes are performed using atomic SQL UPDATE statements.
-
-For stock decreases, checking that enough stock exists and updating the
-quantity happen in the same SQL statement. SQLite serializes competing
-writes, preventing lost updates and negative stock during concurrent
-requests.
-"""
-
 import os
 import sqlite3
 from contextlib import closing
@@ -21,7 +5,6 @@ from contextlib import closing
 from .models import Book
 
 
-# Initial catalog data
 SEED_BOOKS = [
     (
         1,
@@ -50,6 +33,27 @@ SEED_BOOKS = [
         "undergraduate school",
         6,
         30.0,
+    ),
+    (
+        5,
+        "How to finish Project 3 on time",
+        "distributed systems",
+        10,
+        45.0,
+    ),
+    (
+        6,
+        "Why theory classes are so hard.",
+        "undergraduate school",
+        8,
+        35.0,
+    ),
+    (
+        7,
+        "Spring in the Pioneer Valley",
+        "undergraduate school",
+        12,
+        25.0,
     ),
 ]
 
@@ -97,7 +101,8 @@ class CatalogRepository:
     # Database initialization
 
     def init_db(self):
-        """Create the database schema and seed the initial catalog if empty."""
+        """Create the database and insert missing seed books."""
+
         directory = os.path.dirname(self.db_path)
 
         if directory:
@@ -106,24 +111,20 @@ class CatalogRepository:
         with closing(self._connect()) as connection, connection:
             connection.execute(SCHEMA)
 
-            book_count = connection.execute(
-                "SELECT COUNT(*) FROM books"
-            ).fetchone()[0]
-
-            if book_count == 0:
-                connection.executemany(
-                    """
-                    INSERT INTO books (
-                        id,
-                        title,
-                        topic,
-                        quantity,
-                        price
-                    )
-                    VALUES (?, ?, ?, ?, ?)
-                    """,
-                    SEED_BOOKS,
+            connection.executemany(
+                """
+                INSERT INTO books (
+                    id,
+                    title,
+                    topic,
+                    quantity,
+                    price
                 )
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO NOTHING
+                """,
+                SEED_BOOKS,
+            )
 
     # Queries
 
@@ -155,6 +156,51 @@ class CatalogRepository:
             ).fetchall()
 
         return [Book.from_row(row) for row in rows]
+
+    def get_all_books(self):
+        """Return all books for replica synchronization."""
+
+        with closing(self._connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT id, title, topic, quantity, price
+                FROM books
+                ORDER BY id
+                """
+            ).fetchall()
+
+        return [dict(row) for row in rows]
+
+    def replace_all_books(self, books):
+        """Replace the local catalog with a primary snapshot."""
+
+        records = [
+            (
+                book["id"],
+                book["title"],
+                book["topic"],
+                book["quantity"],
+                book["price"],
+            )
+            for book in books
+        ]
+
+        with closing(self._connect()) as connection, connection:
+            connection.execute("DELETE FROM books")
+
+            connection.executemany(
+                """
+                INSERT INTO books (
+                    id,
+                    title,
+                    topic,
+                    quantity,
+                    price
+                )
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                records,
+            )
 
     # Updates
 

@@ -1,3 +1,11 @@
+# BEGIN TEST ENVIRONMENT ISOLATION
+# Set deterministic defaults before importing application modules.
+# Individual tests can still override these settings explicitly.
+import os
+
+os.environ["SYNCHRONOUS_REPLICATION"] = "false"
+# END TEST ENVIRONMENT ISOLATION
+
 import pytest
 
 from app import repository

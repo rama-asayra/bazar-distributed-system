@@ -1,0 +1,8 @@
+﻿bazar-order-2  | 2026-12-11 20:45:22,361 [ORDER] INFO Backup synchronized: 21 orders
+bazar-order-1  | 2026-12-11 20:45:22,326 [ORDER] INFO Purchase lock acquired for item 5
+bazar-order-2  | 2026-12-11 20:45:22,361 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:45:22] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-1  | 2026-12-11 20:45:22,355 [ORDER] INFO Replicating 21 orders to backup
+bazar-order-1  | 2026-12-11 20:45:22,362 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:45:22,362 [ORDER] INFO bought book How to finish Project 3 on time
+bazar-order-1  | 2026-12-11 20:45:22,362 [ORDER] INFO Purchase lock releasing for item 5
+bazar-order-1  | 2026-12-11 20:45:22,362 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:45:22] "[35m[1mPOST /purchase/5 HTTP/1.1[0m" 201 -

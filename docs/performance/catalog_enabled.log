@@ -1,0 +1,256 @@
+﻿bazar-catalog-1  | 20:38:26 [CATALOG] Book info request received for item ID: 1
+bazar-catalog-1  | 20:38:26 [CATALOG] Book info request completed for item ID 1: How to get a good grade in DOS in 40 minutes a day
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:38:26] "GET /info/1 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.1 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=4.6941
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decreased for item ID 6: 30 -> 29
+bazar-catalog-1  | 20:38:27 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.5191
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=2.9729
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decreased for item ID 6: 29 -> 28
+bazar-catalog-1  | 20:38:27 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.2258
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=2.9551
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decreased for item ID 6: 28 -> 27
+bazar-catalog-1  | 20:38:27 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=2.9183
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.8965
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decreased for item ID 6: 27 -> 26
+bazar-catalog-1  | 20:38:27 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.3878
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.0750
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decreased for item ID 6: 26 -> 25
+bazar-catalog-1  | 20:38:27 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=2.8421
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.5853
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decreased for item ID 6: 25 -> 24
+bazar-catalog-1  | 20:38:27 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=2.9437
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.0074
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decreased for item ID 6: 24 -> 23
+bazar-catalog-1  | 20:38:27 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.0627
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.8327
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decreased for item ID 6: 23 -> 22
+bazar-catalog-1  | 20:38:27 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=2.9521
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.5043
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decreased for item ID 6: 22 -> 21
+bazar-catalog-1  | 20:38:27 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.5320
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.0548
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decreased for item ID 6: 21 -> 20
+bazar-catalog-1  | 20:38:27 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.1590
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.0291
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:27 [CATALOG] Stock decreased for item ID 6: 20 -> 19
+bazar-catalog-1  | 20:38:27 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:27 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.0428
+bazar-catalog-1  | 20:38:27 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:27] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=4.3602
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decreased for item ID 6: 19 -> 18
+bazar-catalog-1  | 20:38:28 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.5616
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.2867
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decreased for item ID 6: 18 -> 17
+bazar-catalog-1  | 20:38:28 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.0988
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=2.8542
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decreased for item ID 6: 17 -> 16
+bazar-catalog-1  | 20:38:28 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.1602
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.5901
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decreased for item ID 6: 16 -> 15
+bazar-catalog-1  | 20:38:28 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.3625
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=2.5884
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decreased for item ID 6: 15 -> 14
+bazar-catalog-1  | 20:38:28 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=2.8086
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.1205
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decreased for item ID 6: 14 -> 13
+bazar-catalog-1  | 20:38:28 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.1910
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=3.1846
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decreased for item ID 6: 13 -> 12
+bazar-catalog-1  | 20:38:28 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=3.6216
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=2.8846
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decreased for item ID 6: 12 -> 11
+bazar-catalog-1  | 20:38:28 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=4.0385
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Book info request completed for item ID 6: Why theory classes are so hard.
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "GET /info/6 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=invalidate book_id=6 latency_ms=2.7921
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decrease request received for item ID: 6
+bazar-catalog-1  | 20:38:28 [CATALOG] Stock decreased for item ID 6: 11 -> 10
+bazar-catalog-1  | 20:38:28 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:38:28 [CATALOG] CACHE_METRIC operation=release book_id=6 latency_ms=2.7670
+bazar-catalog-1  | 20:38:28 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:38:28] "PUT /update/stock/decrease/6 HTTP/1.1" 200 -

@@ -4,7 +4,14 @@
 import requests
 
 from app import config
+import logging
+from app.load_balancer import RoundRobinLoadBalancer
 
+logger = logging.getLogger(__name__)
+
+order_balancer = RoundRobinLoadBalancer(
+    config.ORDER_URLS
+)
 
 class OrderClientError(Exception):
     """Base exception for Order communication errors."""
@@ -45,11 +52,16 @@ def _handle_response(response):
 
 
 def purchase_book(item_id):
-    """Purchase a book through the Order service."""
+    """Purchase a book through a selected Order replica."""
+    replica_url = order_balancer.next_url()
+
+    logger.info(
+        "Purchase request routed to %s", replica_url
+    )
 
     try:
         response = requests.post(
-            f"{config.ORDER_URL}/purchase/{item_id}",
+            f"{replica_url}/purchase/{item_id}",
             timeout=config.REQUEST_TIMEOUT,
         )
     except requests.RequestException as exc:
@@ -58,3 +70,4 @@ def purchase_book(item_id):
         ) from exc
 
     return _handle_response(response)
+    
