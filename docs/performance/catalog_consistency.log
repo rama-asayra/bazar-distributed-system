@@ -1,0 +1,42 @@
+﻿bazar-catalog-1  | 20:45:22 [CATALOG] Book info request received for item ID: 5
+bazar-catalog-1  | 20:45:22 [CATALOG] Book info request completed for item ID 5: How to finish Project 3 on time
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:45:22 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:45:22 [CATALOG] CACHE_METRIC operation=invalidate book_id=5 latency_ms=3.9280
+bazar-catalog-1  | 20:45:22 [CATALOG] Price update request received for item ID: 5
+bazar-catalog-1  | 20:45:22 [CATALOG] Price updated for item ID 5: 45.00 -> 50.00
+bazar-catalog-1  | 20:45:22 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:45:22 [CATALOG] CACHE_METRIC operation=release book_id=5 latency_ms=3.3672
+bazar-catalog-1  | 20:45:22 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.1 - - [11/Dec/2026 20:45:22] "PUT /update/price/5 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:45:22 [CATALOG] Book info request received for item ID: 5
+bazar-catalog-1  | 20:45:22 [CATALOG] Book info request completed for item ID 5: How to finish Project 3 on time
+bazar-catalog-1  | 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:45:22 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:45:22 [CATALOG] CACHE_METRIC operation=invalidate book_id=5 latency_ms=2.9851
+bazar-catalog-1  | 20:45:22 [CATALOG] Stock increase request received for item ID: 5
+bazar-catalog-1  | 20:45:22 [CATALOG] Stock increased for item ID 5: 10 -> 15
+bazar-catalog-1  | 20:45:22 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:45:22 [CATALOG] CACHE_METRIC operation=release book_id=5 latency_ms=2.9797
+bazar-catalog-1  | 20:45:22 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.2 - - [11/Dec/2026 20:45:22] "PUT /update/stock/increase/5 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:45:22 [CATALOG] Book info request received for item ID: 5
+bazar-catalog-1  | 20:45:22 [CATALOG] Book info request completed for item ID 5: How to finish Project 3 on time
+bazar-catalog-1  | 172.19.0.6 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:45:22 [CATALOG] Book info request received for item ID: 5
+bazar-catalog-1  | 20:45:22 [CATALOG] Book info request completed for item ID 5: How to finish Project 3 on time
+bazar-catalog-1  | 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:45:22 [CATALOG] Book info request received for item ID: 5
+bazar-catalog-1  | 20:45:22 [CATALOG] Book info request completed for item ID 5: How to finish Project 3 on time
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:45:22 [CATALOG] Catalog write lock acquired
+bazar-catalog-1  | 20:45:22 [CATALOG] CACHE_METRIC operation=invalidate book_id=5 latency_ms=3.1794
+bazar-catalog-1  | 20:45:22 [CATALOG] Stock decrease request received for item ID: 5
+bazar-catalog-1  | 20:45:22 [CATALOG] Stock decreased for item ID 5: 15 -> 14
+bazar-catalog-1  | 20:45:22 [CATALOG] Backup acknowledged write
+bazar-catalog-1  | 20:45:22 [CATALOG] CACHE_METRIC operation=release book_id=5 latency_ms=2.9512
+bazar-catalog-1  | 20:45:22 [CATALOG] Catalog write lock releasing
+bazar-catalog-1  | 172.19.0.5 - - [11/Dec/2026 20:45:22] "PUT /update/stock/decrease/5 HTTP/1.1" 200 -
+bazar-catalog-1  | 20:45:22 [CATALOG] Book info request received for item ID: 5
+bazar-catalog-1  | 20:45:22 [CATALOG] Book info request completed for item ID 5: How to finish Project 3 on time
+bazar-catalog-1  | 172.19.0.1 - - [11/Dec/2026 20:45:22] "GET /info/5 HTTP/1.1" 200 -

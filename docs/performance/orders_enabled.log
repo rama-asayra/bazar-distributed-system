@@ -1,0 +1,180 @@
+﻿bazar-order-2  | 2026-12-11 20:38:27,300 [ORDER] INFO Backup synchronized: 1 orders
+bazar-order-2  | 2026-12-11 20:38:27,300 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:27] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-1  | 2026-12-11 20:38:27,256 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:27,292 [ORDER] INFO Replicating 1 orders to backup
+bazar-order-1  | 2026-12-11 20:38:27,301 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:27,301 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:27,302 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:27,302 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-2  | 2026-12-11 20:38:27,321 [ORDER] INFO Forwarding purchase of item 6 to primary
+bazar-order-2  | 2026-12-11 20:38:27,362 [ORDER] INFO Backup synchronized: 2 orders
+bazar-order-1  | 2026-12-11 20:38:27,326 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:27,355 [ORDER] INFO Replicating 2 orders to backup
+bazar-order-1  | 2026-12-11 20:38:27,363 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-2  | 2026-12-11 20:38:27,362 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:27] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:27,364 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-2  | 2026-12-11 20:38:27,421 [ORDER] INFO Backup synchronized: 3 orders
+bazar-order-2  | 2026-12-11 20:38:27,421 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:27] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:27,442 [ORDER] INFO Forwarding purchase of item 6 to primary
+bazar-order-2  | 2026-12-11 20:38:27,481 [ORDER] INFO Backup synchronized: 4 orders
+bazar-order-2  | 2026-12-11 20:38:27,481 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:27] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:27,483 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-2  | 2026-12-11 20:38:27,538 [ORDER] INFO Backup synchronized: 5 orders
+bazar-order-1  | 2026-12-11 20:38:27,363 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:27,363 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:27,363 [ORDER] INFO 172.19.0.4 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:27,385 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:27,414 [ORDER] INFO Replicating 3 orders to backup
+bazar-order-2  | 2026-12-11 20:38:27,539 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:27] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:27,557 [ORDER] INFO Forwarding purchase of item 6 to primary
+bazar-order-2  | 2026-12-11 20:38:27,597 [ORDER] INFO Backup synchronized: 6 orders
+bazar-order-2  | 2026-12-11 20:38:27,597 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:27] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:27,599 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-2  | 2026-12-11 20:38:27,679 [ORDER] INFO Backup synchronized: 7 orders
+bazar-order-2  | 2026-12-11 20:38:27,680 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:27] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:27,703 [ORDER] INFO Forwarding purchase of item 6 to primary
+bazar-order-2  | 2026-12-11 20:38:27,747 [ORDER] INFO Backup synchronized: 8 orders
+bazar-order-2  | 2026-12-11 20:38:27,747 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:27] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:27,749 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-2  | 2026-12-11 20:38:27,832 [ORDER] INFO Backup synchronized: 9 orders
+bazar-order-2  | 2026-12-11 20:38:27,832 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:27] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:27,868 [ORDER] INFO Forwarding purchase of item 6 to primary
+bazar-order-2  | 2026-12-11 20:38:27,912 [ORDER] INFO Backup synchronized: 10 orders
+bazar-order-2  | 2026-12-11 20:38:27,912 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:27] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:27,914 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:27,422 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-2  | 2026-12-11 20:38:27,990 [ORDER] INFO Backup synchronized: 11 orders
+bazar-order-2  | 2026-12-11 20:38:27,991 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:27] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:28,009 [ORDER] INFO Forwarding purchase of item 6 to primary
+bazar-order-2  | 2026-12-11 20:38:28,050 [ORDER] INFO Backup synchronized: 12 orders
+bazar-order-2  | 2026-12-11 20:38:28,050 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:28] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-1  | 2026-12-11 20:38:27,422 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-2  | 2026-12-11 20:38:28,052 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:27,422 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:27,423 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-2  | 2026-12-11 20:38:28,120 [ORDER] INFO Backup synchronized: 13 orders
+bazar-order-2  | 2026-12-11 20:38:28,121 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:28] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:28,171 [ORDER] INFO Forwarding purchase of item 6 to primary
+bazar-order-1  | 2026-12-11 20:38:27,444 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:27,475 [ORDER] INFO Replicating 4 orders to backup
+bazar-order-2  | 2026-12-11 20:38:28,211 [ORDER] INFO Backup synchronized: 14 orders
+bazar-order-2  | 2026-12-11 20:38:28,212 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:28] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:28,214 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-2  | 2026-12-11 20:38:28,267 [ORDER] INFO Backup synchronized: 15 orders
+bazar-order-2  | 2026-12-11 20:38:28,267 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:28] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-1  | 2026-12-11 20:38:27,482 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:27,482 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:27,482 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-2  | 2026-12-11 20:38:28,286 [ORDER] INFO Forwarding purchase of item 6 to primary
+bazar-order-1  | 2026-12-11 20:38:27,482 [ORDER] INFO 172.19.0.4 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:27,501 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:27,532 [ORDER] INFO Replicating 5 orders to backup
+bazar-order-1  | 2026-12-11 20:38:27,540 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-2  | 2026-12-11 20:38:28,323 [ORDER] INFO Backup synchronized: 16 orders
+bazar-order-1  | 2026-12-11 20:38:27,540 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-2  | 2026-12-11 20:38:28,323 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:28] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:28,325 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-2  | 2026-12-11 20:38:28,400 [ORDER] INFO Backup synchronized: 17 orders
+bazar-order-1  | 2026-12-11 20:38:27,540 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:27,540 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:27,561 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:27,591 [ORDER] INFO Replicating 6 orders to backup
+bazar-order-1  | 2026-12-11 20:38:27,598 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:27,598 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:27,598 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:27,598 [ORDER] INFO 172.19.0.4 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:27,641 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-2  | 2026-12-11 20:38:28,400 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:28] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:28,430 [ORDER] INFO Forwarding purchase of item 6 to primary
+bazar-order-2  | 2026-12-11 20:38:28,467 [ORDER] INFO Backup synchronized: 18 orders
+bazar-order-2  | 2026-12-11 20:38:28,467 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:28] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-1  | 2026-12-11 20:38:27,671 [ORDER] INFO Replicating 7 orders to backup
+bazar-order-1  | 2026-12-11 20:38:27,682 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:27,682 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:27,682 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:27,682 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-2  | 2026-12-11 20:38:28,469 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-2  | 2026-12-11 20:38:28,532 [ORDER] INFO Backup synchronized: 19 orders
+bazar-order-1  | 2026-12-11 20:38:27,706 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-2  | 2026-12-11 20:38:28,532 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:28] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-1  | 2026-12-11 20:38:27,740 [ORDER] INFO Replicating 8 orders to backup
+bazar-order-1  | 2026-12-11 20:38:27,748 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-2  | 2026-12-11 20:38:28,550 [ORDER] INFO Forwarding purchase of item 6 to primary
+bazar-order-1  | 2026-12-11 20:38:27,748 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:27,748 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-2  | 2026-12-11 20:38:28,587 [ORDER] INFO Backup synchronized: 20 orders
+bazar-order-2  | 2026-12-11 20:38:28,588 [ORDER] INFO 172.19.0.5 - - [11/Dec/2026 20:38:28] "POST /internal/snapshot HTTP/1.1" 200 -
+bazar-order-2  | 2026-12-11 20:38:28,590 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:27,748 [ORDER] INFO 172.19.0.4 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:27,790 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:27,825 [ORDER] INFO Replicating 9 orders to backup
+bazar-order-1  | 2026-12-11 20:38:27,833 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:27,833 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:27,833 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:27,833 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:27,873 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:27,906 [ORDER] INFO Replicating 10 orders to backup
+bazar-order-1  | 2026-12-11 20:38:27,913 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:27,913 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:27,913 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:27,913 [ORDER] INFO 172.19.0.4 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:27,951 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:27,983 [ORDER] INFO Replicating 11 orders to backup
+bazar-order-1  | 2026-12-11 20:38:27,992 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:27,992 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:27,992 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:27,992 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:27] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:28,011 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:28,043 [ORDER] INFO Replicating 12 orders to backup
+bazar-order-1  | 2026-12-11 20:38:28,051 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:28,051 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:28,051 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:28,051 [ORDER] INFO 172.19.0.4 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:28,081 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:28,113 [ORDER] INFO Replicating 13 orders to backup
+bazar-order-1  | 2026-12-11 20:38:28,122 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:28,122 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:28,122 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:28,122 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:28,173 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:28,205 [ORDER] INFO Replicating 14 orders to backup
+bazar-order-1  | 2026-12-11 20:38:28,212 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:28,213 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:28,213 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:28,213 [ORDER] INFO 172.19.0.4 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:28,232 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:28,261 [ORDER] INFO Replicating 15 orders to backup
+bazar-order-1  | 2026-12-11 20:38:28,268 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:28,268 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:28,268 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:28,269 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:28,288 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:28,316 [ORDER] INFO Replicating 16 orders to backup
+bazar-order-1  | 2026-12-11 20:38:28,324 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:28,324 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:28,324 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:28,324 [ORDER] INFO 172.19.0.4 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:28,365 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:28,394 [ORDER] INFO Replicating 17 orders to backup
+bazar-order-1  | 2026-12-11 20:38:28,401 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:28,401 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:28,401 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:28,401 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:28,432 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:28,461 [ORDER] INFO Replicating 18 orders to backup
+bazar-order-1  | 2026-12-11 20:38:28,468 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:28,468 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:28,468 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:28,468 [ORDER] INFO 172.19.0.4 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:28,498 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:28,526 [ORDER] INFO Replicating 19 orders to backup
+bazar-order-1  | 2026-12-11 20:38:28,533 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:28,533 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:28,533 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:28,533 [ORDER] INFO 172.19.0.6 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -
+bazar-order-1  | 2026-12-11 20:38:28,553 [ORDER] INFO Purchase lock acquired for item 6
+bazar-order-1  | 2026-12-11 20:38:28,581 [ORDER] INFO Replicating 20 orders to backup
+bazar-order-1  | 2026-12-11 20:38:28,589 [ORDER] INFO Order backup acknowledged synchronization
+bazar-order-1  | 2026-12-11 20:38:28,589 [ORDER] INFO bought book Why theory classes are so hard.
+bazar-order-1  | 2026-12-11 20:38:28,589 [ORDER] INFO Purchase lock releasing for item 6
+bazar-order-1  | 2026-12-11 20:38:28,589 [ORDER] INFO 172.19.0.4 - - [11/Dec/2026 20:38:28] "[35m[1mPOST /purchase/6 HTTP/1.1[0m" 201 -

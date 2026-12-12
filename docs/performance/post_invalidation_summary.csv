@@ -1,0 +1,4 @@
+scenario,miss_latency_ms,hit_latency_ms,latency_reduction_ms,latency_reduction_percent
+Price update,8.2836,5.0306,3.253,39.27
+Stock update,7.7165,4.1942,3.5223,45.65
+Purchase,25.1585,5.1989,19.9596,79.34
