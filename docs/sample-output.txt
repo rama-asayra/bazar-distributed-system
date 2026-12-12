@@ -336,3 +336,620 @@ Total automated unit tests: 100 passed.
 The recorded results demonstrate REST communication between the three services, successful order processing, inventory updates, error handling, and request logging.
 
 END OF ACTUAL PROGRAM OUTPUT
+
+
+==========================================
+BAZAR.COM - DISTRIBUTED ONLINE BOOK STORE
+LAB 2 - ACTUAL PROGRAM OUTPUT
+==========================================
+
+Execution Date: December 11, 2026
+
+Environment:
+- Platform: Windows PowerShell
+- Deployment: Docker Compose
+- Backend Framework: Python Flask
+- Database: SQLite
+- Communication: REST APIs over HTTP
+- Replication: Remote-Write Primary-Backup
+- Load Balancing: Round Robin
+- Cache: Frontend in-memory book cache
+- Cache Consistency: Server-Push Invalidation
+
+Running Services:
+
+Service       Role       Host Port
+-----------------------------------
+frontend      Frontend   5000
+catalog-1     Primary    5001
+catalog-2     Backup     5003
+order-1       Primary    5002
+order-2       Backup     5004
+
+All five services were running successfully.
+
+The following sections contain observed test results
+and selected, condensed and reformatted execution logs.
+
+==========================================
+TEST 1 - AUTOMATED TEST SUITES
+==========================================
+
+Catalog Service:
+
+125 passed in 3.49s
+
+Order Service:
+
+90 passed in 2.33s
+
+Frontend Service:
+
+71 passed in 1.15s
+
+Total automated tests: 286
+Passed: 286
+Failed: 0
+
+Result: PASS
+
+==========================================
+TEST 2 - INITIAL REPLICA SYNCHRONIZATION
+==========================================
+
+Catalog synchronization:
+
+POST http://localhost:5001/internal/sync
+
+HTTP Status: 200 OK
+Synchronized books: 7
+
+Order synchronization:
+
+POST http://localhost:5002/internal/sync
+
+HTTP Status: 200 OK
+Synchronized orders at initial integration: 13
+
+Observed Catalog Logs:
+
+Synchronizing backup replica: http://catalog-2:5001
+Backup acknowledged synchronization: 7 books
+Catalog recovery completed successfully
+
+Observed Order Logs:
+
+Synchronizing Order backup: 13 orders
+Order backup acknowledged synchronization
+
+Result: PASS
+
+==========================================
+TEST 3 - CATALOG ROUND ROBIN
+==========================================
+
+Request:
+
+GET http://localhost:5000/search/distributed%20systems
+
+Six consecutive search requests were executed.
+
+Observed routing sequence:
+
+Request 1: catalog-1
+Request 2: catalog-2
+Request 3: catalog-1
+Request 4: catalog-2
+Request 5: catalog-1
+Request 6: catalog-2
+
+All six requests returned HTTP 200.
+
+Search requests were not served from the book cache.
+
+Result: PASS
+
+==========================================
+TEST 4 - FRONTEND CACHE HIT AND MISS
+==========================================
+
+Request:
+
+GET http://localhost:5000/info/5
+
+The Frontend was restarted before the experiment
+to clear its in-memory cache.
+
+Request 1:
+HTTP 200
+X-Cache: MISS
+
+Request 2:
+HTTP 200
+X-Cache: HIT
+
+Request 3:
+HTTP 200
+X-Cache: HIT
+
+The first request contacted a Catalog replica.
+The subsequent cache hits reused the cached record.
+
+Result: PASS
+
+==========================================
+TEST 5 - PRIMARY PRICE UPDATE
+==========================================
+
+Book ID: 5
+Title: How to finish Project 3 on time
+
+Initial Price: 45.0
+
+Request:
+
+PUT http://localhost:5001/update/price/5
+
+Request Body:
+
+{"price":55.0}
+
+HTTP Status: 200 OK
+
+Primary Price: 55.0
+Backup Price: 55.0
+
+Cache behavior:
+
+Before update: HIT
+After update: MISS
+Repeated lookup: HIT
+
+The updated price was returned by the Frontend.
+
+Result: PASS
+
+==========================================
+TEST 6 - WRITE FORWARDING THROUGH BACKUP
+==========================================
+
+Book ID: 5
+
+Initial Quantity: 6
+
+Request:
+
+PUT http://localhost:5003/update/stock/increase/5
+
+Request Body:
+
+{"amount":5}
+
+HTTP Status: 200 OK
+
+The backup forwarded the write to the primary.
+
+Final Primary Quantity: 11
+Final Backup Quantity: 11
+
+Cache behavior:
+
+Before update: HIT
+After update: MISS
+Repeated lookup: HIT
+
+Result: PASS
+
+==========================================
+TEST 7 - ORDER ROUND ROBIN AND REPLICATION
+==========================================
+
+Book ID: 5
+
+Initial Catalog Quantity: 11
+Initial Order Count: 13
+
+Request:
+
+POST http://localhost:5000/purchase/5
+
+First purchase:
+
+Selected replica: order-1
+HTTP Status: 201 CREATED
+Order Count: 14
+
+Second purchase:
+
+Selected replica: order-2
+HTTP Status: 201 CREATED
+Order Count: 15
+
+The second purchase was forwarded to the primary.
+
+Observed Order Logs:
+
+Purchase lock acquired for item 5
+Replicating 14 orders to backup
+Order backup acknowledged synchronization
+bought book How to finish Project 3 on time
+Purchase lock releasing for item 5
+
+Purchase lock acquired for item 5
+Replicating 15 orders to backup
+Order backup acknowledged synchronization
+bought book How to finish Project 3 on time
+Purchase lock releasing for item 5
+
+Final Catalog Quantity: 9
+Primary Orders: 15
+Backup Orders: 15
+Complete Order Equality: True
+
+Result: PASS
+
+==========================================
+TEST 8 - CONCURRENT CATALOG WRITES
+==========================================
+
+Script:
+
+python scripts/test_concurrent_writes.py
+
+Book ID: 2
+
+Initial Primary Quantity: 4
+Initial Backup Quantity: 4
+
+Concurrent Requests: 10
+Requested Decrease per Request: 1
+
+Requests were distributed between the
+primary and backup Catalog endpoints.
+
+Observed Results:
+
+Successful Writes (HTTP 200): 4
+Rejected Writes (HTTP 409): 6
+
+Final Primary Quantity: 0
+Final Backup Quantity: 0
+
+Replica Consistency: True
+Negative Stock: False
+
+No overselling was observed in this experiment.
+
+Result: PASS
+
+==========================================
+TEST 9 - CONCURRENT PURCHASES
+==========================================
+
+Script:
+
+python scripts/test_concurrent_purchases.py
+
+Book ID: 7
+Title: Spring in the Pioneer Valley
+
+Initial Catalog Quantity: 4
+Initial Order Count: 15
+
+Concurrent Purchase Requests: 10
+
+Observed Results:
+
+Successful Purchases (HTTP 201): 4
+Rejected Purchases (HTTP 409): 6
+
+Selected Order Logs:
+
+Replicating 16 orders to backup
+Order backup acknowledged synchronization
+
+Replicating 17 orders to backup
+Order backup acknowledged synchronization
+
+Replicating 18 orders to backup
+Order backup acknowledged synchronization
+
+Replicating 19 orders to backup
+Order backup acknowledged synchronization
+
+Final Primary Catalog Quantity: 0
+Final Backup Catalog Quantity: 0
+
+Final Primary Order Count: 19
+Final Backup Order Count: 19
+
+New Orders Recorded: 4
+Complete Order Equality: True
+
+No overselling was observed in this experiment.
+
+Result: PASS
+
+==========================================
+TEST 10 - CATALOG BACKUP FAILURE
+==========================================
+
+Book ID: 5
+Initial Quantity: 9
+
+The Frontend cache was populated before
+the backup was stopped.
+
+Failure Injection:
+
+docker compose stop catalog-2
+
+A stock increase of two copies was submitted
+to the Catalog primary.
+
+HTTP Status: 503 SERVICE UNAVAILABLE
+
+Primary Quantity After Local Write: 11
+
+A subsequent write was rejected with HTTP 503.
+
+A Frontend lookup of the affected book was
+also rejected with HTTP 503.
+
+Recovery:
+
+docker compose start catalog-2
+
+POST http://localhost:5001/internal/sync
+
+HTTP Status: 200 OK
+
+Primary Quantity After Recovery: 11
+Backup Quantity After Recovery: 11
+
+Observed Frontend Logs:
+
+CACHE INVALIDATED: Book 5
+GET /info/5 HTTP/1.1 503
+CACHE RELEASED: Book 5
+CACHE MISS: Book 5
+Catalog lookup routed to http://catalog-2:5001
+CACHE HIT: Book 5
+
+A subsequent stock increase of one copy
+through the backup succeeded.
+
+HTTP Status: 200 OK
+
+Final Primary Quantity: 12
+Final Backup Quantity: 12
+
+The original local write was not rolled back
+when replication failed.
+
+Result: PASS
+
+==========================================
+TEST 11 - ORDER BACKUP FAILURE
+==========================================
+
+Book ID: 5
+
+Initial Catalog Quantity: 12
+Initial Primary Orders: 19
+Initial Backup Orders: 19
+
+Failure Injection:
+
+docker compose stop order-2
+
+Purchase Request:
+
+POST http://localhost:5002/purchase/5
+
+HTTP Status: 503 SERVICE UNAVAILABLE
+
+Observed Order Logs:
+
+Purchase lock acquired for item 5
+Replicating 20 orders to backup
+Order replication failed: Order backup is unavailable.
+Purchase lock releasing for item 5
+
+The local order had already been recorded.
+
+Primary Orders: 20
+Backup Orders Before Recovery: 19
+
+An additional purchase was rejected with HTTP 503.
+
+Recovery:
+
+docker compose start order-2
+
+POST http://localhost:5002/internal/sync
+
+HTTP Status: 200 OK
+
+Observed Order Logs:
+
+Synchronizing Order backup: 20 orders
+Order backup acknowledged synchronization
+
+Primary Orders After Recovery: 20
+Backup Orders After Recovery: 20
+
+A subsequent purchase through the recovered
+Order backup returned HTTP 201.
+
+Final Primary Orders: 21
+Final Backup Orders: 21
+Final Catalog Quantity: 10
+
+Complete Catalog Equality: True
+Complete Order Equality: True
+
+The system restored replica equality without
+automatic primary promotion or rollback.
+
+Result: PASS
+
+==========================================
+TEST 12 - CACHE COORDINATION METRICS
+==========================================
+
+Book ID: 5
+
+The Catalog logging configuration was updated
+to expose cache coordination timing metrics.
+
+Initial Quantity: 10
+
+Request:
+
+PUT http://localhost:5001/update/stock/increase/5
+
+Request Body:
+
+{"amount":1}
+
+HTTP Status: 200 OK
+
+Condensed Catalog Execution Logs:
+
+20:03:34 [CATALOG] Catalog write lock acquired
+20:03:34 [CATALOG] CACHE_METRIC operation=invalidate book_id=5 latency_ms=5.2962
+20:03:34 [CATALOG] Stock increase request received for item ID: 5
+20:03:34 [CATALOG] Stock increased for item ID 5: 10 -> 11
+20:03:34 [CATALOG] Backup acknowledged write
+20:03:34 [CATALOG] CACHE_METRIC operation=release book_id=5 latency_ms=3.9381
+20:03:34 [CATALOG] Catalog write lock releasing
+
+Condensed Frontend Execution Logs:
+
+2026-12-11 20:03:34,523 - INFO - CACHE HIT: Book 5
+2026-12-11 20:03:34,549 - INFO - CACHE HIT: Book 5
+2026-12-11 20:03:34,564 - INFO - CACHE INVALIDATED: Book 5
+2026-12-11 20:03:34,591 - INFO - CACHE RELEASED: Book 5
+2026-12-11 20:03:34,610 - INFO - CACHE MISS: Book 5
+2026-12-11 20:03:34,611 - INFO - Catalog lookup routed to http://catalog-2:5001
+2026-12-11 20:03:34,662 - INFO - CACHE HIT: Book 5
+
+Measured Cache Coordination Latency:
+
+Invalidation: 5.2962 ms
+Release:      3.9381 ms
+Combined:     9.2343 ms
+
+Final Primary Quantity: 11
+Final Backup Quantity: 11
+
+These measurements represent one observed
+write operation, not a benchmark average.
+
+The combined value measures the two cache
+coordination requests, not the entire write
+or the complete replication overhead.
+
+Result: PASS
+
+==========================================
+TEST 13 - FINAL CATALOG CONSISTENCY
+==========================================
+
+All seven book records were retrieved from
+both Catalog replicas and compared.
+
+Book   Primary   Backup    Primary   Backup
+ID     Quantity  Quantity  Price     Price
+--------------------------------------------
+1      10        10        50.0      50.0
+2      0         0         50.0      50.0
+3      8         8         40.0      40.0
+4      6         6         30.0      30.0
+5      11        11        55.0      55.0
+6      8         8         35.0      35.0
+7      0         0         25.0      25.0
+
+Matching Book Records: 7 of 7
+
+Actual Verification Output:
+
+Catalog consistent: True
+
+Result: PASS
+
+==========================================
+TEST 14 - FINAL ORDER CONSISTENCY
+==========================================
+
+Requests:
+
+GET http://localhost:5002/orders
+GET http://localhost:5004/orders
+
+The complete returned Order histories
+were compared.
+
+Actual Verification Output:
+
+Primary orders: 21
+Backup orders: 21
+Orders consistent: True
+
+Result: PASS
+
+==========================================
+LAB 2 - TEST SUMMARY
+==========================================
+
+1.  Automated Test Suites           PASS
+2.  Initial Replica Synchronization PASS
+3.  Catalog Round Robin             PASS
+4.  Frontend Cache Hit and Miss      PASS
+5.  Primary Price Update            PASS
+6.  Backup Write Forwarding         PASS
+7.  Order Routing and Replication   PASS
+8.  Concurrent Catalog Writes       PASS
+9.  Concurrent Purchases            PASS
+10. Catalog Backup Failure          PASS
+11. Order Backup Failure            PASS
+12. Cache Coordination Metrics      PASS
+13. Final Catalog Consistency       PASS
+14. Final Order Consistency         PASS
+
+Automated Test Summary:
+
+Catalog:  125 passed
+Order:     90 passed
+Frontend:  71 passed
+
+Total:    286 passed
+
+Final Deployment:
+
+Running Services: 5
+Catalog Replicas: 2
+Order Replicas: 2
+Frontend Instances: 1
+
+Final Data Verification:
+
+Catalog Records: 7 matching records
+Order History: 21 matching orders
+
+The recorded experiments demonstrate replica
+synchronization, primary-based write coordination,
+mutual exclusion, Round Robin load balancing,
+cache invalidation and manual failure recovery.
+
+The results apply to the tested scenarios.
+
+The system does not guarantee automatic failover,
+exactly-once execution or distributed transaction
+atomicity across Catalog and Order databases.
+
+The controlled performance benchmark is evaluated
+separately from these functional test results.
+
+END OF LAB 2 ACTUAL PROGRAM OUTPUT
