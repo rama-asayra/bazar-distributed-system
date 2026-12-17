@@ -33,7 +33,7 @@ The main objectives are to:
 | Member | Responsibilities |
 | --- | --- |
 | Rama Asayra | Catalog and Order replication, synchronization, mutual exclusion, backend cache coordination, Docker integration, backend testing and documentation |
-| Hala | Frontend load balancing, caching, invalidation endpoints, performance evaluation, frontend testing and documentation |
+| Aseel Dwikat | Frontend load balancing, caching, invalidation endpoints, performance evaluation, frontend testing and documentation |
 
 Both members contributed to system integration, verification,
 and final project documentation.
